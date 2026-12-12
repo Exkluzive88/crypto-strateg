@@ -1509,18 +1509,35 @@
     toSel.value = "USDT";
   }
 
-  function onAssetChange() {
+ function onAssetChange(keepInvertedRate = false) {
+    const from = document.getElementById("convFrom").value;
     const to = document.getElementById("convTo").value;
     document.getElementById("convNetFeeAsset").textContent = to;
     document.getElementById("convNetworkFee").value = APP_CONFIG.defaultNetworkFees[to] ?? 0;
+
+    if (document.getElementById("useCustomRate").checked && !keepInvertedRate) {
+      const autoRate = state.ratesUsd[from] / state.ratesUsd[to];
+      document.getElementById("customRateInput").value = formatSmartNum(autoRate);
+    }
     recalcAll();
   }
 
   function swapAssets() {
     const f = document.getElementById("convFrom");
     const t = document.getElementById("convTo");
-    const tmp = f.value; f.value = t.value; t.value = tmp;
-    onAssetChange();
+    const tmp = f.value;
+    f.value = t.value;
+    t.value = tmp;
+
+    if (document.getElementById("useCustomRate").checked) {
+      const cur = parseFloat(document.getElementById("customRateInput").value);
+      if (cur > 0) {
+        document.getElementById("customRateInput").value = formatSmartNum(1 / cur);
+      }
+      onAssetChange(true);
+    } else {
+      onAssetChange(false);
+    }
   }
 
   function setConvAmount(val) { document.getElementById("convAmount").value = val; recalcAll(); }
