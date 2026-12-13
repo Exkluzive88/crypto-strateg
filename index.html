@@ -676,15 +676,21 @@
   function fmt(n, sym = "") {
     if (!Number.isFinite(n)) return "—";
     const isFiat = FIAT.includes(sym) || STABLES.includes(sym) || sym === "";
-    const dec = isFiat ? 2 : 6;
-    return n.toLocaleString("ru-RU", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    if (isFiat) {
+      return n.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    if (n > 0 && n < 0.000001) {
+      return n.toLocaleString("ru-RU", { minimumFractionDigits: 8, maximumFractionDigits: 8 });
+    }
+    return n.toLocaleString("ru-RU", { minimumFractionDigits: 6, maximumFractionDigits: 6 });
   }
 
   function smartNum(n) {
     if (!Number.isFinite(n) || n === 0) return "0";
     if (Math.abs(n) >= 100) return n.toFixed(2);
     if (Math.abs(n) >= 1) return n.toFixed(4);
-    return n.toFixed(6);
+    if (Math.abs(n) >= 0.0001) return n.toFixed(6);
+    return n.toFixed(9).replace(/0+$/, "").replace(/\.$/, "");
   }
 
   /* ==========================================================================
@@ -762,7 +768,7 @@
   /* ==========================================================================
      1. КОНВЕРТЕР
      ========================================================================== */
-  function calcConvert() {
+ function calcConvert() {
     const a = Math.max(0, +$("amount").value || 0);
     const r = Math.max(0, +$("rate").value || 0);
     const from = $("from").value, to = $("to").value;
@@ -782,15 +788,14 @@
     $("feeOut").textContent = `${fmt(fee, to)} ${to}`;
     $("spreadOut").textContent = `${fmt(sp, to)} ${to}`;
     $("networkOut").textContent = `${fmt(nf, to)} ${to}`;
-    $("costOut").textContent = `-${fmt(cost, to)} (${base ? (cost / base * 100).toFixed(2) : "0.00"}%)`;
+    $("costOut").textContent = `-${fmt(cost, to)} (${base > 0 ? (cost / base * 100).toFixed(2) : "0.00"}%)`;
     $("effRate").textContent = `1 ${from} = ${smartNum(eff)} ${to}`;
 
-    const netPct = base > 0 ? (net / base) * 100 : 0;
+    const netPct = base > 0 ? Math.min(100, Math.max(0, (net / base) * 100)) : 0;
     $("netBar").style.width = netPct + "%";
     $("feeBar").style.width = (100 - netPct) + "%";
     $("ratio").textContent = `Чистыми на руки: ${netPct.toFixed(2)}% · Потери: ${(100 - netPct).toFixed(2)}%`;
   }
-
   /* ==========================================================================
      2. СЕТИ И ЧЕК-ЛИСТ
      ========================================================================== */
