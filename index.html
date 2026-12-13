@@ -326,11 +326,28 @@
       <div class="statrow"><span>Эффективный курс</span><b id="effRate" class="accent">—</b></div>
       <div class="bar"><span class="net" id="netBar"></span><span class="fee" id="feeBar"></span></div>
       <div class="sub" id="ratio">—</div>
+      <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">
+        <div class="sub" style="margin-bottom:8px;">Обменять по текущему курсу (биржи и обменники):</div>
+        <div class="chips" style="margin:0;">
+          <a href="https://www.bybit.com/invite?ref=MQPXYG%230" target="_blank" rel="noopener noreferrer" class="chip" style="background:linear-gradient(120deg,#2563eb,#4f46e5); border:0; color:#fff; text-decoration:none;">Bybit (бонусы) ↗</a>
+          <a href="https://www.bestchange.ru/?p=1347527" target="_blank" rel="noopener noreferrer" class="chip" style="background:rgba(52,211,153,0.14); border-color:rgba(52,211,153,0.4); color:#34d399; text-decoration:none;">BestChange (обменники) ↗</a>
+          <a href="https://okx.com/join/YEDQK7LN" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none;">OKX (до 100 USDT) ↗</a>
+          <a href="https://www.binance.com/register?ref=160299368" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none;">Binance ↗</a>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 2. СЕТИ И БЕЗОПАСНОСТЬ -->
   <section id="network" class="grid hidden">
+    <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--line);">
+        <div class="sub" style="margin-bottom:8px;">Обменять по текущему курсу на проверенных биржах:</div>
+        <div class="chips" style="margin:0;">
+          <a href="https://www.bybit.com/invite?ref=MQPXYG%230" target="_blank" rel="noopener noreferrer" class="chip" style="background:linear-gradient(120deg,#2563eb,#4f46e5); border:0; color:#fff; text-decoration:none;">Bybit (бонусы) ↗</a>
+          <a href="https://okx.com/join/YEDQK7LN" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none;">OKX (до 100 USDT) ↗</a>
+          <a href="https://www.binance.com/register?ref=160299368" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none;">Binance ↗</a>
+        </div>
+      </div>
     <div class="card span6">
       <h2>Подбор сети под задачу</h2>
       <label>Сценарий перевода</label>
@@ -347,11 +364,23 @@
       <div id="checks"></div>
       <div class="statrow"><span>Проверено пунктов</span><b id="checkCount">0 / 4</b></div>
       <p class="sub">Для крупных сумм всегда делайте тестовый микро-перевод ($5–10).</p>
+      <div style="margin-top:14px; padding:12px 14px; background:rgba(45,226,208,0.08); border:1px solid rgba(45,226,208,0.3); border-radius:12px;">
+        <div style="font-size:13px; font-weight:700; color:var(--text); margin-bottom:4px;">🛡 Защита крупных сумм: аппаратный кошелёк</div>
+        <div class="sub" style="margin-bottom:10px;">Tangem, Ledger, SafePal с доставкой по РФ. Скидка <b>5%</b> по промокоду <b>EXKLUZIVE</b>.</div>
+        <div class="chips" style="margin:0;">
+          <a href="https://sunscrypt.ru/?aff=exkluzive" target="_blank" rel="noopener noreferrer" class="chip" style="background:linear-gradient(120deg,#2563eb,#4f46e5); border:0; color:#fff; text-decoration:none;">Выбрать кошелёк на Sunscrypt ↗</a>
+          <button type="button" class="chip" onclick="navigator.clipboard.writeText('EXKLUZIVE'); this.textContent='Промокод скопирован ✓'; setTimeout(()=>this.textContent='📋 Копировать EXKLUZIVE (−5%)', 2000);">📋 Копировать EXKLUZIVE (−5%)</button>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 3. ФЬЮЧЕРСЫ / ПРОСАДКА / P&L -->
   <section id="risk" class="grid hidden">
+    <div class="chips" style="margin-top:12px;">
+        <a href="https://www.bybit.com/invite?ref=MQPXYG%230" target="_blank" rel="noopener noreferrer" class="chip" style="background:linear-gradient(120deg,#2563eb,#4f46e5); border:0; color:#fff; text-decoration:none;">Торговать на Bybit ↗</a>
+        <a href="https://okx.com/join/YEDQK7LN" target="_blank" rel="noopener noreferrer" class="chip" style="text-decoration:none;">Торговать на OKX ↗</a>
+      </div>
     <div class="card span6">
       <h2>Фьючерсы · Цена ликвидации</h2>
       <div class="chips" style="margin-top:0;">
@@ -454,6 +483,9 @@
         <div class="statrow"><span>Суммарные издержки цепочки</span><b id="routeCosts" class="bad">—</b></div>
         <div class="statrow"><span>Прямой маршрут (для сравнения)</span><b id="directNet">—</b></div>
         <div id="routeVerdict" class="notice"></div>
+        <div class="chips" style="margin-top:12px;">
+          <a href="https://www.bestchange.ru/?p=1347527" target="_blank" rel="noopener noreferrer" class="chip" style="background:rgba(52,211,153,0.14); border-color:rgba(52,211,153,0.4); color:#34d399; text-decoration:none;">Подобрать выгодный обменник на BestChange ↗</a>
+        </div>
       </div>
     </div>
   </section>
@@ -545,11 +577,62 @@
   <canvas id="pngCanvas" width="800" height="440" class="hidden"></canvas>
 
   <footer>
-    AppLab Crypto — справочно-аналитический калькулятор. Не осуществляет обмен, покупку или хранение криптовалют и не является индивидуальной инвестиционной рекомендацией (ИИР).
-    <br><br>
-    <a href="https://exkluzive88.github.io/ipoteka-strateg/" target="_blank">Ипотечный Стратег AppLab ↗</a> ·
-    <a href="https://vk.ru/app54954676" target="_blank">Приложение в ВК ↗</a>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:16px;">
+      <div>
+        <div style="color:var(--text); font-weight:700; margin-bottom:6px;">Экосистема AppLab</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <a href="https://exkluzive88.github.io/ipoteka-strateg/" target="_blank" rel="noopener noreferrer">
+            Ипотечный Стратег ↗
+            <span style="color:var(--muted); display:block; font-size:11px; margin-top:2px;">Калькулятор, показывающий скрытые платежи и реальные переплаты банков</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div style="color:var(--text); font-weight:700; margin-bottom:6px;">Сообщества AppLab</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <a href="https://vk.ru/club243846074" target="_blank" rel="noopener noreferrer">Сообщество AppLab ВКонтакте ↗</a>
+          <a href="https://t.me/applab_tools/245" target="_blank" rel="noopener noreferrer">Telegram-канал AppLab ↗</a>
+        </div>
+      </div>
+
+      <div>
+        <div style="color:var(--text); font-weight:700; margin-bottom:6px;">Реквизиты и сотрудничество</div>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <a href="#" onclick="event.preventDefault(); document.getElementById('offerModal').classList.remove('hidden');">Реквизиты и публичная оферта</a>
+          <a href="https://t.me/exkluzive" target="_blank" rel="noopener noreferrer">Сотрудничество и интеграции (@exkluzive) ↗</a>
+          <a href="mailto:Exklusive8@yandex.ru">Exklusive8@yandex.ru</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="border-top:1px solid var(--line); padding-top:12px; color:var(--muted); font-size:11px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>AppLab Crypto — справочно-аналитический калькулятор. Не осуществляет обмен, покупку или хранение криптовалют и не является индивидуальной инвестиционной рекомендацией (ИИР).</span>
+      <span>© 2026 AppLab · Хардиков С. А. (Самозанятый, ИНН 165047136409)</span>
+    </div>
   </footer>
+
+  <!-- МОДАЛЬНОЕ ОКНО РЕКВИЗИТОВ И ОФЕРТЫ -->
+  <div id="offerModal" class="hidden" onclick="if(event.target===this) this.classList.add('hidden')" style="position:fixed; inset:0; background:rgba(7,11,22,0.78); backdrop-filter:blur(5px); display:flex; align-items:center; justify-content:center; padding:16px; z-index:999;">
+    <div class="card" style="max-width:480px; width:100%; max-height:85vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h2 style="margin:0;">Реквизиты и оферта · AppLab</h2>
+        <button class="chip" onclick="document.getElementById('offerModal').classList.add('hidden')">✕</button>
+      </div>
+      <div style="font-size:12.5px; color:var(--muted); line-height:1.55; display:flex; flex-direction:column; gap:10px;">
+        <div style="background:#0c1324; border:1px solid var(--line); border-radius:12px; padding:12px; color:var(--text);">
+          <b>Исполнитель:</b> Хардиков Станислав Андреевич<br>
+          <b>Статус:</b> Самозанятый (плательщик НПД)<br>
+          <b>ИНН:</b> <span style="font-family:monospace;">165047136409</span><br>
+          <b>Телефон:</b> +7 (965) 615-78-11<br>
+          <b>Поддержка и сотрудничество:</b> <a href="mailto:Exklusive8@yandex.ru">Exklusive8@yandex.ru</a> · <a href="https://t.me/exkluzive" target="_blank" rel="noopener noreferrer">@exkluzive</a>
+        </div>
+        <p><b style="color:var(--text);">Публичная оферта:</b> сервис «AppLab / Crypto» предоставляет информационно-расчётные модули для математического моделирования. Сервис не осуществляет обмен, покупку, продажу или хранение криптовалют. Все расчёты носят справочный характер и не являются ИИР.</p>
+        <p><b style="color:var(--text);">Оплата и срок предоставления:</b> оплата расширенных модулей производится разово в рублях РФ через ЮKassa с автоматическим формированием чека НПД. Доступ открывается мгновенно сразу после подтверждения оплаты.</p>
+        <p><b style="color:var(--text);">Возврат:</b> при техническом сбое возврат средств осуществляется в течение 3–5 рабочих дней по обращению на Exklusive8@yandex.ru или в Telegram @exkluzive.</p>
+      </div>
+    </div>
+  </div>
 </main>
 
 <script>
