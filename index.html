@@ -10,6 +10,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+  <!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+  (function(m,e,t,r,i,k,a){
+    m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+    m[i].l=1*new Date();
+    for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+    k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a);
+  })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+  ym(114958647, 'init', {clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true});
+</script>
   <style>
     :root {
       --bg: #0b1020;
@@ -920,9 +930,13 @@
     $("gridTable").innerHTML = `<table><thead><tr><th>Ордер</th><th>Цена</th><th>Бюджет</th><th>Монет</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
-  /* ==========================================================================
-     ДОСТУП PRO И PNG-КАРТОЧКА
-     ========================================================================== */
+ const PAY_WORKER_URL = "https://crypto-pay.iaprogdev.workers.dev";
+  const DEVICE_ID = localStorage.getItem("applab_crypto_dev") || (() => {
+    const id = "dev_" + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem("applab_crypto_dev", id);
+    return id;
+  })();
+
   function syncAccess() {
     const isPro = accessMode === "PRO";
     [["lock-routes", "res-routes"], ["lock-trade1", "res-trade1"], ["lock-trade2", "res-trade2"], ["lock-grid", "res-grid"]].forEach(([lId, rId]) => {
@@ -932,17 +946,64 @@
         res.classList.remove("lock-blur");
       } else {
         res.classList.add("lock-blur");
-        lock.innerHTML = `<div class="lock-overlay"><b>🔒 Модуль PRO</b><span class="sub">Переключите режим в «Настройки & Доступ» для теста</span><button class="primary" onclick="enableProDemo()">Открыть PRO</button></div>`;
+        lock.innerHTML = `
+          <div class="lock-overlay">
+            <b>🔒 Модуль PRO</b>
+            <span class="sub">Разовая оплата 249 ₽ без подписок (чек НПД)</span>
+            <button class="primary" onclick="startCryptoPay('pro')">Открыть PRO за 249 ₽</button>
+          </div>`;
       }
     });
   }
 
-  window.enableProDemo = () => {
-    accessMode = "PRO";
-    localStorage.setItem("applab_access_v2", "PRO");
-    $("accessMode").value = "PRO";
-    syncAccess();
+  window.startCryptoPay = async (modId = "pro") => {
+    try {
+      if (typeof ym === "function") ym(114958647, "reachGoal", "crypto_click_pay");
+      const res = await fetch(`${PAY_WORKER_URL}/create-payment`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          modId,
+          returnUrl: window.location.origin + window.location.pathname
+        })
+      });
+      const data = await res.json();
+      if (data.ok && data.confirmationUrl) {
+        localStorage.setItem("applab_crypto_pending", data.orderCode);
+        window.location.href = data.confirmationUrl;
+      } else {
+        alert("Ошибка создания платежа: " + (data.error || "попробуйте позже"));
+      }
+    } catch (e) {
+      alert("Не удалось связаться с сервером оплаты.");
+    }
   };
+
+  async function checkCryptoPayment() {
+    const params = new URLSearchParams(window.location.search);
+    const orderCode = params.get("yk_order") || localStorage.getItem("applab_crypto_pending");
+    if (!orderCode) return;
+
+    try {
+      const res = await fetch(`${PAY_WORKER_URL}/check-payment`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderCode, deviceId: DEVICE_ID })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        accessMode = "PRO";
+        localStorage.setItem("applab_access_v2", "PRO");
+        localStorage.removeItem("applab_crypto_pending");
+        if ($("accessMode")) $("accessMode").value = "PRO";
+        syncAccess();
+        if (params.has("yk_order")) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+          alert("Оплата подтверждена! Полный PRO-доступ открыт.");
+        }
+      }
+    } catch (e) {}
+  }
 
   function downloadPngCard() {
     const canvas = $("pngCanvas"), ctx = canvas.getContext("2d");
@@ -1024,6 +1085,7 @@
     applyPairDefaults(true);
     calcFutures(); calcRisk(); calcDca(); calcStake(); buildRouteInputs(); calcTrade(); calcPosition(); calcGrid(); syncAccess();
     fetchRealMarketData();
+    checkCryptoPayment();
   }
 
   window.addEventListener("DOMContentLoaded", init);
