@@ -1,523 +1,215 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Крипто Стратег & Маршрутизатор — AppLab</title>
-  <meta name="description" content="Премиальный крипто-калькулятор без регистрации: конвертер грязными в чистые, фьючерсы и ликвидация, сетка ордеров, ребалансировка и маршрутизатор комиссий." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <title>AppLab — Крипто Стратег & Маршрутизатор</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
   <style>
-    /* ==========================================================================
-       PREMIUM IOS FINTECH — CRYPTO EDITION (Шрифт Onest)
-       ========================================================================== */
     :root {
-      --bg: #F4F6FB;
-      --card: #FFFFFF;
-      --surface: #F1F5F9;
-      --surface-border: #E2E8F0;
-      --text: #0F172A;
-      --sub: #64748B;
-
-      --blue: #2563EB;
-      --indigo: #4F46E5;
-      --violet: #7C3AED;
-      --accent-grad: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
-      --pro-grad: linear-gradient(135deg, #6366F1 0%, #9333EA 100%);
-
-      --profit: #059669;
-      --profit-bg: #ECFDF5;
-      --profit-border: #A7F3D0;
-
-      --cost: #E11D48;
-      --cost-bg: #FFF1F2;
-
-      --warn: #D97706;
-      --warn-bg: #FFFBEB;
-      --warn-border: #FDE68A;
-
-      --radius-xl: 24px;
-      --radius-lg: 18px;
-      --radius-md: 14px;
-      --shadow-card: 0 10px 30px -5px rgba(15, 23, 42, 0.06), 0 2px 6px rgba(15, 23, 42, 0.03);
-      --shadow-btn: 0 6px 18px rgba(37, 99, 235, 0.28);
+      --bg: #0b1020;
+      --surface: #131b2e;
+      --surface2: #1b2640;
+      --line: #273554;
+      --text: #f1f5ff;
+      --muted: #8fa3c7;
+      --blue: #4f8cff;
+      --cyan: #2de2d0;
+      --violet: #a879ff;
+      --green: #34d399;
+      --red: #fb7185;
+      --amber: #fbbf24;
+      --radius: 18px;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Onest", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
     }
 
     body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.11) 0px, transparent 45%),
-        radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.10) 0px, transparent 45%),
-        radial-gradient(at 50% 100%, rgba(16, 185, 129, 0.07) 0px, transparent 50%);
+      margin: 0;
+      background:
+        radial-gradient(ellipse at top right, rgba(45, 92, 184, 0.25) 0%, transparent 45%),
+        radial-gradient(ellipse at bottom left, rgba(124, 58, 237, 0.14) 0%, transparent 45%),
+        var(--bg);
       background-attachment: fixed;
       color: var(--text);
-      font-size: 14px;
+      font-size: 14.5px;
       line-height: 1.45;
-      padding-bottom: calc(64px + env(safe-area-inset-bottom));
       min-height: 100vh;
-      overflow-x: hidden;
     }
 
-    .num, input, select, td, .m-val, .hero-main-value {
-      font-variant-numeric: tabular-nums;
-      font-feature-settings: "tnum" 1;
-    }
+    main { max-width: 1100px; margin: auto; padding: 18px 16px 40px; }
 
-    .container {
-      max-width: 940px;
-      margin: 0 auto;
-      padding: 14px 16px;
-    }
-
-    /* Липкая стеклянная iOS-шапка */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+    header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
-      margin: -14px -16px 16px -16px;
-      background: rgba(244, 246, 251, 0.82);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
-      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
-    }
-
-    .brand-block { display: flex; align-items: center; gap: 11px; }
-
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
-      background: var(--accent-grad);
-      color: #FFFFFF;
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-      flex-shrink: 0;
-      cursor: pointer;
-      user-select: none;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
     }
 
-    .brand-title { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-    .brand-subtitle { font-size: 11.5px; color: var(--sub); font-weight: 500; display: flex; align-items: center; gap: 5px; }
+    .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.5px; }
+    .brand span { color: var(--cyan); }
+    .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .badge-status {
+    .pill {
+      border: 1px solid var(--line);
+      background: rgba(20, 28, 46, 0.8);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #FFFFFF;
-      border: 1px solid var(--surface-border);
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: 0.15s;
     }
-    .badge-status:hover { border-color: var(--indigo); color: var(--indigo); }
-    .badge-status.pro-active {
-      background: var(--pro-grad);
-      border-color: transparent;
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-    }
+    .pill.live { border-color: rgba(52, 211, 153, 0.4); color: var(--green); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
 
-    .btn-icon {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--text);
-      background: #FFFFFF;
-      border: 1px solid var(--surface-border);
-      padding: 7px 13px;
-      border-radius: 99px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .btn-icon:hover { background: #EEF2FF; border-color: #C7D2FE; color: var(--indigo); }
-    .btn-icon:active { transform: scale(0.96); }
-
-    /* Панель курсов */
-    .rates-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 10px 16px;
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      margin-bottom: 14px;
-      font-size: 12.5px;
-    }
-    .rates-ticker { display: flex; gap: 14px; flex-wrap: wrap; color: var(--sub); font-weight: 500; }
-    .rates-ticker span b { color: var(--text); font-weight: 700; }
-
-    /* Навигация: перенос на ПК + плавный автоскролл на мобильных */
-    .nav-tabs {
+    /* Вкладки */
+    nav {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      overflow-x: auto;
+      padding: 4px 0 16px;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
     }
-    @media (max-width: 680px) {
-      .nav-tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        padding: 2px 2px 8px;
-        scrollbar-width: none;
-        scroll-behavior: smooth;
-      }
-      .nav-tabs::-webkit-scrollbar { display: none; }
-    }
+    nav::-webkit-scrollbar { display: none; }
 
-    .nav-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 10px 15px;
-      background: #FFFFFF;
-      border: 1.5px solid var(--surface-border);
-      border-radius: 15px;
-      color: var(--sub);
-      font-size: 13px;
-      font-weight: 700;
-      white-space: nowrap;
+    nav button, .chip, button {
       cursor: pointer;
-      transition: 0.18s ease;
+      border: 1px solid var(--line);
+      background: var(--surface2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: 0.16s ease;
+      white-space: nowrap;
     }
-    .nav-tab:hover { border-color: #BFDBFE; color: var(--text); }
-    .nav-tab.active {
-      background: var(--accent-grad);
-      border-color: transparent;
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
-    }
-    .nav-tab.active .tag-free,
-    .nav-tab.active .tag-pro {
-      background: rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
+    nav button:hover, .chip:hover, button:hover { border-color: #4f8cff; background: #223052; }
+    nav button:active, .chip:active, button:active { transform: scale(0.97); }
+
+    nav button.active {
+      background: linear-gradient(120deg, #2563eb, #6d28d9);
+      border-color: #7c9cff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
     }
 
-    .tag-free {
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 99px;
-      background: var(--profit-bg);
-      color: var(--profit);
-      font-weight: 800;
+    button.primary {
+      background: linear-gradient(120deg, #2563eb, #7c3aed);
+      border: 0;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
     }
 
-    .tag-pro {
-      font-size: 10px;
-      padding: 2px 7px;
-      border-radius: 99px;
-      background: #EEF2FF;
-      color: var(--indigo);
-      font-weight: 800;
-    }
-
-    /* Карточки */
+    .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; }
     .card {
-      background: var(--card);
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      border-radius: var(--radius-xl);
+      background: linear-gradient(160deg, rgba(24, 34, 56, 0.96), rgba(16, 23, 40, 0.96));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
-      position: relative;
+      min-width: 0;
+      box-shadow: 0 12px 32px rgba(4, 8, 20, 0.35);
     }
 
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      gap: 10px;
-    }
+    .span6 { grid-column: span 6; }
+    .span12 { grid-column: span 12; }
 
-    .card-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); }
-    .card-subtitle { font-size: 12.5px; color: var(--sub); font-weight: 500; margin-top: 2px; }
+    h2 { font-size: 17px; font-weight: 700; margin: 0 0 14px; letter-spacing: -0.2px; }
+    h3 { font-size: 12.5px; color: var(--muted); font-weight: 600; margin: 12px 0 6px; }
+    label { display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin: 10px 0 5px; }
 
-    /* Сетки */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-
-    @media (max-width: 620px) {
-      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-      .grid-2-mobile { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    }
-
-    /* Тактильные поля ввода */
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--sub); padding-left: 2px; }
-
-    .input-wrap {
-      display: flex;
-      align-items: center;
-      background: var(--surface);
-      border: 1.5px solid var(--surface-border);
-      border-radius: 14px;
-      overflow: hidden;
-      transition: 0.18s ease;
-    }
-
-    .input-wrap:focus-within {
-      background: #FFFFFF;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
-    }
-
-    .input-wrap input,
-    .input-wrap select {
+    input, select {
       width: 100%;
-      background: transparent;
-      border: none;
+      padding: 11px 13px;
+      border: 1px solid var(--line);
+      background: #0c1324;
       color: var(--text);
-      padding: 11px 14px;
-      font-size: 15.5px;
-      font-weight: 700;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
       outline: none;
-    }
-
-    .input-wrap select { cursor: pointer; }
-    .input-suffix { padding: 0 12px 0 4px; font-size: 13px; font-weight: 700; color: var(--sub); white-space: nowrap; }
-
-    /* Яркие чипсы-пресеты */
-    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip {
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      border-radius: 99px;
-      background: #EEF2FF;
-      border: 1px solid #E0E7FF;
-      color: var(--indigo);
-      cursor: pointer;
       transition: 0.15s;
     }
-    .chip:hover { background: #E0E7FF; border-color: #C7D2FE; }
-    .chip:active { transform: scale(0.96); }
+    input:focus, select:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(45, 226, 208, 0.14); }
 
-    /* Segmented Control (Long / Short) */
-    .segment-control {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      padding: 4px;
-      border-radius: 14px;
-    }
-    .segment-btn {
-      border: none;
-      background: transparent;
-      padding: 9px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--sub);
-      cursor: pointer;
-      transition: 0.18s;
-    }
-    .segment-btn.active-long { background: #10B981; color: #FFFFFF; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25); }
-    .segment-btn.active-short { background: #E11D48; color: #FFFFFF; box-shadow: 0 3px 10px rgba(225, 29, 72, 0.25); }
+    .row { display: flex; gap: 10px; }
+    .row > * { flex: 1; min-width: 0; }
 
-    /* Тумблер iOS */
-    .toggle-row {
+    .metric {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      font-variant-numeric: tabular-nums;
+      margin: 4px 0 12px;
+    }
+    .good { color: var(--green); }
+    .bad { color: var(--red); }
+    .accent { color: var(--cyan); }
+    .warn { color: var(--amber); }
+
+    .statrow {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      padding: 13px 16px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius-lg);
+      border-bottom: 1px solid rgba(43, 56, 84, 0.7);
+      padding: 10px 0;
+      font-variant-numeric: tabular-nums;
+      font-size: 13.5px;
+    }
+    .statrow:last-of-type { border: 0; }
+    .statrow span { color: var(--muted); }
+
+    .bar { height: 10px; background: #23304c; border-radius: 99px; overflow: hidden; display: flex; margin: 14px 0 8px; }
+    .bar span { height: 100%; transition: width 0.25s ease; }
+    .fee { background: var(--red); }
+    .net { background: linear-gradient(90deg, #2de2d0, #34d399); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 4px; }
+    .chip { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+    .chip.active { border-color: var(--cyan); color: var(--cyan); background: rgba(45, 226, 208, 0.1); }
+
+    .notice {
+      background: rgba(168, 121, 255, 0.1);
+      border: 1px solid rgba(168, 121, 255, 0.35);
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #d8c6ff;
+      font-size: 12.5px;
       margin-top: 12px;
     }
-    .toggle-label { font-size: 14px; font-weight: 700; color: var(--text); }
-    .toggle-hint { font-size: 12px; color: var(--sub); margin-top: 2px; }
+    .notice.ok { background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; }
+    .notice.bad { background: rgba(251, 113, 133, 0.1); border-color: rgba(251, 113, 133, 0.35); color: #fecdd3; }
 
-    .switch { position: relative; display: inline-block; width: 48px; height: 28px; flex-shrink: 0; }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider { position: absolute; inset: 0; background: #CBD5E1; border-radius: 99px; transition: 0.25s; cursor: pointer; }
-    .slider:before { content: ""; position: absolute; width: 24px; height: 24px; left: 2px; top: 2px; background: #FFFFFF; border-radius: 50%; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18); transition: 0.25s; }
-    input:checked + .slider { background: var(--blue); }
-    input:checked + .slider:before { transform: translateX(20px); }
+    .check { display: flex; gap: 10px; align-items: flex-start; padding: 9px 10px; background: #0c1324; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; cursor: pointer; }
+    .check input { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--cyan); }
 
-    /* ДОРОГАЯ HERO-КАРТОЧКА (Сапфирово-индиго градиент) */
-    .result-hero {
-      background: linear-gradient(135deg, #0F172A 0%, #1E1B4B 52%, #0F172A 100%);
-      color: #FFFFFF;
-      border-radius: 26px;
-      padding: 22px;
-      margin-bottom: 16px;
-      box-shadow: 0 18px 40px -10px rgba(30, 27, 75, 0.35);
-      position: relative;
-      overflow: hidden;
-    }
-    .result-hero::before {
-      content: "";
-      position: absolute;
-      top: -40%;
-      right: -10%;
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(99, 102, 241, 0.35) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .result-hero::after {
-      content: "";
-      position: absolute;
-      bottom: -40%;
-      left: -10%;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, transparent 70%);
-      pointer-events: none;
-    }
+    table { width: 100%; text-align: left; border-collapse: collapse; margin-top: 12px; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid #253149; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
 
-    .result-hero .hero-main-label { font-size: 12.5px; color: #C7D2FE; font-weight: 600; position: relative; }
-    .result-hero .hero-main-value { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; color: #FFFFFF; margin: 4px 0 16px; position: relative; }
-
-    .result-hero .hero-metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      position: relative;
-    }
-
-    .result-hero .metric-box {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 12px 14px;
-      color: #FFFFFF;
-    }
-    .result-hero .metric-box .m-label { color: #CBD5E1; font-size: 11.5px; }
-    .result-hero .text-profit { color: #34D399; }
-    .result-hero .text-cost { color: #FB7185; }
-    .result-hero .text-warn { color: #FBBF24; }
-    .result-hero .text-accent { color: #60A5FA; }
-
-    .result-hero .breakdown-bar { background: rgba(255, 255, 255, 0.14); height: 10px; position: relative; }
-    .result-hero .bar-net { background: linear-gradient(90deg, #10B981, #34D399); }
-    .result-hero .bar-spread { background: #FBBF24; }
-    .result-hero .bar-fee { background: #F43F5E; }
-    .result-hero .breakdown-legend { color: #E2E8F0; position: relative; }
-
-    /* Обычные метрики внутри белых карточек */
-    .hero-metrics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 540px) { .hero-metrics-grid, .result-hero .hero-metrics-grid { grid-template-columns: 1fr; } }
-
-    .metric-box {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 16px;
-      padding: 12px 14px;
-    }
-    .metric-box .m-label { font-size: 11.5px; color: var(--sub); font-weight: 600; }
-    .metric-box .m-val { font-size: 16.5px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
-
-    .text-profit { color: var(--profit); }
-    .text-cost { color: var(--cost); }
-    .text-warn { color: var(--warn); }
-    .text-accent { color: var(--blue); }
-
-    .breakdown-bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; margin: 16px 0 8px; }
-    .breakdown-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; }
-    .legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
-
-    /* ЧЁТКИЕ ОБЪЁМНЫЕ КНОПКИ */
-    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; position: relative; }
-
-    .btn {
-      border: none;
-      border-radius: 14px;
-      padding: 12px 18px;
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      transition: transform 0.12s ease, filter 0.15s ease;
-      text-decoration: none;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--accent-grad); color: #FFFFFF; box-shadow: var(--shadow-btn); }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-pro { background: var(--pro-grad); color: #FFFFFF; box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3); }
-    .btn-pro:hover { filter: brightness(1.08); }
-    .btn-secondary { background: #EEF2FF; color: var(--indigo); border: 1px solid #C7D2FE; }
-    .btn-secondary:hover { background: #E0E7FF; }
-
-    .result-hero .btn-secondary {
-      background: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-    }
-    .result-hero .btn-secondary:hover { background: rgba(255, 255, 255, 0.22); }
-
-    /* Нативный партнёрский блок */
-    .native-cta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 13px 16px;
-      margin-top: 14px;
-      background: linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 100%);
-      border: 1px solid #C7D2FE;
-      border-radius: 16px;
-      font-size: 13px;
-      color: var(--text);
-      position: relative;
-    }
-    .result-hero .native-cta {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #E2E8F0;
-    }
-
-    /* Мягкий Paywall */
-    .soft-lock-wrap { position: relative; border-radius: var(--radius-lg); overflow: hidden; }
-    .soft-lock-blur { filter: blur(6px); opacity: 0.4; pointer-events: none; user-select: none; }
-    .soft-lock-overlay {
+    /* Мягкий замок для PRO-модулей */
+    .lock-wrap { position: relative; }
+    .lock-blur { filter: blur(5px); opacity: 0.35; pointer-events: none; user-select: none; }
+    .lock-overlay {
       position: absolute;
       inset: 0;
       display: flex;
@@ -525,1526 +217,741 @@
       align-items: center;
       justify-content: center;
       text-align: center;
+      gap: 10px;
+      background: rgba(11, 16, 32, 0.65);
+      border-radius: var(--radius);
       padding: 20px;
-      background: rgba(244, 246, 251, 0.85);
-      backdrop-filter: blur(4px);
-      z-index: 5;
-      gap: 10px;
-      color: var(--text);
-    }
-
-    .plan-box {
-      background: #F8FAFC;
-      border: 1.5px solid var(--surface-border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .plan-box.highlight {
-      background: linear-gradient(135deg, #EEF2FF 0%, #FFFFFF 55%, #FAF5FF 100%);
-      border-color: var(--indigo);
-    }
-    .plan-price { font-size: 24px; font-weight: 800; color: var(--indigo); }
-
-    /* Таблицы */
-    .table-wrap { overflow-x: auto; margin-top: 8px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--surface-border); }
-    th { color: var(--sub); font-weight: 700; font-size: 11.5px; }
-
-    /* Чек-лист */
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
-      cursor: pointer;
-    }
-    .checklist-item input[type="checkbox"] { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--blue); flex-shrink: 0; }
-
-    .network-advice-box {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      color: #78350F;
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      margin-top: 12px;
-      font-size: 13px;
-    }
-
-    .step-card {
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius-lg);
-      padding: 14px;
-      margin-bottom: 10px;
-    }
-    .step-badge {
-      display: inline-block;
-      background: #EEF2FF;
-      color: var(--indigo);
-      font-weight: 800;
-      font-size: 11px;
-      padding: 3px 10px;
-      border-radius: 99px;
-      margin-bottom: 8px;
-    }
-
-    .verdict-alert { padding: 12px 14px; border-radius: 14px; font-weight: 700; font-size: 13px; margin-top: 12px; position: relative; }
-    .verdict-ok { background: rgba(16, 185, 129, 0.18); color: #34D399; border: 1px solid rgba(52, 211, 153, 0.3); }
-    .verdict-bad { background: rgba(244, 63, 94, 0.18); color: #FDA4AF; border: 1px solid rgba(251, 113, 133, 0.3); }
-
-    /* Экосистема */
-    .ecosystem-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .eco-link {
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      color: var(--text);
-      padding: 10px 15px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 700;
-      transition: 0.15s;
-    }
-    .eco-link:hover { background: #EEF2FF; border-color: #C7D2FE; color: var(--indigo); }
-
-    .disclaimer {
-      font-size: 12px;
-      color: var(--sub);
-      line-height: 1.5;
-      padding: 14px 16px;
-      background: var(--card);
-      border: 1px solid var(--surface-border);
-      border-radius: var(--radius-lg);
-      margin-top: 14px;
-    }
-
-    /* Панель тестирования владельца */
-    .owner-panel {
-      margin-top: 14px;
-      padding: 16px;
-      background: #FFFFFF;
-      border: 2px dashed var(--indigo);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-    }
-    .owner-panel-title { font-size: 13px; font-weight: 800; color: var(--indigo); margin-bottom: 10px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-
-    /* Модальные окна */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-    .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      background: #FFFFFF;
-      border-radius: var(--radius-xl);
-      max-width: 480px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
-      color: var(--text);
-    }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-close { background: var(--surface); border: 1px solid var(--surface-border); color: var(--text); width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-
-    .summary-textarea {
-      width: 100%;
-      min-height: 145px;
-      background: var(--surface);
-      border: 1px solid var(--surface-border);
-      border-radius: 14px;
-      color: var(--text);
-      padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 12px;
-      resize: vertical;
+      z-index: 10;
     }
 
     .hidden { display: none !important; }
+
+    footer { color: var(--muted); font-size: 11.5px; margin: 26px 0 8px; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 16px; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      main { padding: 12px 12px 32px; }
+      .span6 { grid-column: span 12; }
+      .card { padding: 15px; }
+    }
   </style>
 </head>
 <body>
-
-<div class="container">
-  <!-- ШАПКА -->
-  <header class="app-header">
-    <div class="brand-block">
-      <div class="brand-logo" id="brandLogoBtn" title="AppLab">CS</div>
-      <div>
-        <div class="brand-title">Крипто Стратег & Маршрутизатор</div>
-        <div class="brand-subtitle">
-          <span>AppLab Analytics</span>
-          <span>•</span>
-          <span id="platformBadge">Web</span>
-        </div>
-      </div>
+<main>
+  <header>
+    <div>
+      <div class="brand">App<span>Lab</span> / Crypto</div>
+      <div class="sub">Крипто Стратег & Маршрутизатор · живые котировки Bybit + ЦБ/FX</div>
     </div>
-    <div class="header-actions">
-      <button class="badge-status" id="accessStatusBadge" onclick="openPayModal('pro')">Тариф: FREE</button>
-      <button class="btn-icon" onclick="openSummaryModal()">📤 Сводка</button>
+    <div class="header-right">
+      <div class="pill" id="status">Загрузка курсов...</div>
+      <button class="chip" id="btnSharePng" title="Скачать карточку расчёта">🖼 Карточка PNG</button>
     </div>
   </header>
 
-  <!-- ПАНЕЛЬ КУРСОВ -->
-  <div class="rates-bar">
-    <div class="rates-ticker num" id="ratesTicker">
-      <span>BTC: <b>—</b></span>
-      <span>ETH: <b>—</b></span>
-      <span>SOL: <b>—</b></span>
-      <span>TON: <b>—</b></span>
-      <span>USDT/RUB: <b>—</b></span>
-    </div>
-    <div style="display:flex; align-items:center; gap:8px;">
-      <span id="ratesSourceLabel" style="font-size:11.5px; color:var(--sub);">Кэш / Офлайн</span>
-      <button class="btn-icon" onclick="fetchLiveRates(true)">↻ Обновить</button>
-    </div>
-  </div>
-
-  <!-- НАВИГАЦИЯ ПО МОДУЛЯМ -->
-  <nav class="nav-tabs" id="navTabs">
-    <button class="nav-tab active" data-tab="converter">1. Грязными → Чистыми <span class="tag-free">FREE</span></button>
-    <button class="nav-tab" data-tab="networks">2. Сети и Безопасность <span class="tag-free">FREE</span></button>
-    <button class="nav-tab" data-tab="drawdown">3. Фьючерсы / Просадка / ₽ <span class="tag-free">FREE</span></button>
-    <button class="nav-tab" data-tab="routes">4. Цепочки и Мосты <span class="tag-pro" id="badge-route_builder">79 ₽</span></button>
-    <button class="nav-tab" data-tab="tprisk">5. Риск / TP / Налог <span class="tag-pro" id="badge-tp_risk">69 ₽</span></button>
-    <button class="nav-tab" data-tab="grid">6. Сетка / Ребаланс / Пресеты <span class="tag-pro" id="badge-dca_grid">69 ₽</span></button>
+  <nav id="tabs">
+    <button class="active" data-tab="convert">Конвертер</button>
+    <button data-tab="network">Сети & безопасность</button>
+    <button data-tab="risk">Фьючерсы / P&L</button>
+    <button data-tab="dca">DCA / Стейкинг</button>
+    <button data-tab="routes">Маршруты · PRO</button>
+    <button data-tab="trade">Trading Toolkit · PRO</button>
+    <button data-tab="settings">Настройки & Доступ</button>
   </nav>
 
-  <!-- ВКЛАДКА 1: КОНВЕРТЕР -->
-  <section id="tab-converter" class="tab-section">
-    <div class="card">
-      <div class="card-header">
+  <!-- 1. КОНВЕРТЕР -->
+  <section id="convert" class="grid">
+    <div class="card span6">
+      <h2>Real Net Converter</h2>
+      <label>Сумма</label>
+      <input id="amount" type="number" value="1000" min="0" step="any">
+      <div class="chips">
+        <button class="chip" data-amount="100">100</button>
+        <button class="chip" data-amount="500">500</button>
+        <button class="chip" data-amount="1000">1 000</button>
+        <button class="chip" data-amount="10000">10 000</button>
+        <button class="chip" data-amount="100000">100 000</button>
+      </div>
+
+      <div class="row">
         <div>
-          <div class="card-title">Реальный конвертер «Грязными → Чистыми»</div>
-          <div class="card-subtitle">Учитывает комиссию площадки, спред и реальный газ сети</div>
+          <label>Из актива</label>
+          <select id="from"></select>
         </div>
-      </div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label>Отдаёте (сумма и актив)</label>
-          <div class="input-wrap">
-            <input type="number" id="convAmount" value="100000" min="0" step="any" oninput="recalcAll()" />
-            <select id="convFrom" style="max-width:105px; border-left:1px solid var(--surface-border);" onchange="onAssetChange()"></select>
-          </div>
-          <div class="chips-row">
-            <button class="chip" onclick="setConvAmount(10000)">10 000</button>
-            <button class="chip" onclick="setConvAmount(50000)">50 000</button>
-            <button class="chip" onclick="setConvAmount(100000)">100 000</button>
-            <button class="chip" onclick="setConvAmount(1000)">1 000</button>
-          </div>
-        </div>
-
-        <div class="field">
-          <label>Получаете (целевой актив)</label>
-          <div class="input-wrap">
-            <select id="convTo" onchange="onAssetChange()"></select>
-          </div>
-          <div class="chips-row">
-            <button class="chip" onclick="swapAssets()">⇄ Поменять</button>
-            <button class="chip" onclick="applyFeePreset(0.1, 0.05, 1)">Биржа (0.1%)</button>
-            <button class="chip" onclick="applyFeePreset(0.5, 0.3, 1.5)">Обменник / P2P</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-3" style="margin-top:12px;">
-        <div class="field">
-          <label>Комиссия площадки (%)</label>
-          <div class="input-wrap">
-            <input type="number" id="convFeePct" value="0.1" min="0" step="0.01" oninput="recalcAll()" />
-            <span class="input-suffix">%</span>
-          </div>
-        </div>
-        <div class="field">
-          <label>Спред / проскальзывание (%)</label>
-          <div class="input-wrap">
-            <input type="number" id="convSpreadPct" value="0.15" min="0" step="0.01" oninput="recalcAll()" />
-            <span class="input-suffix">%</span>
-          </div>
-        </div>
-        <div class="field">
-          <label>Комиссия сети (в активе получения)</label>
-          <div class="input-wrap">
-            <input type="number" id="convNetworkFee" value="1" min="0" step="any" oninput="recalcAll()" />
-            <span class="input-suffix" id="convNetFeeAsset">USDT</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="toggle-row">
         <div>
-          <div class="toggle-label">Свой курс обмена (вручную / P2P-стакан)</div>
-          <div class="toggle-hint" id="autoRateDisplay">Текущий кросс-курс: —</div>
+          <label>В актив</label>
+          <select id="to"></select>
         </div>
-        <label class="switch">
-          <input type="checkbox" id="useCustomRate" onchange="toggleCustomRate()" />
-          <span class="slider"></span>
-        </label>
       </div>
 
-      <div id="customRateBox" class="field hidden" style="margin-top:10px;">
-        <label>Ручной курс (сколько <span id="crTo">USDT</span> за 1 <span id="crFrom">RUB</span>)</label>
-        <div class="input-wrap">
-          <input type="number" id="customRateInput" min="0" step="any" oninput="recalcAll()" />
+      <div class="chips">
+        <button class="chip" id="swap">⇄ Поменять активы</button>
+        <button class="chip" id="presetSpot">Биржа Spot (0.1%)</button>
+        <button class="chip" id="presetP2p">Обменник / P2P (0.5%)</button>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Комиссия площадки, %</label>
+          <input id="exchangeFee" type="number" value="0.1" min="0" step="0.01">
+        </div>
+        <div>
+          <label>Спред (живой Bybit / ручной), %</label>
+          <input id="spread" type="number" value="0.05" min="0" step="0.01">
         </div>
       </div>
+
+      <label>Сетевая комиссия (в валюте результата: <b id="netFeeUnit">RUB</b>)</label>
+      <input id="networkFee" type="number" value="0" min="0" step="any">
+
+      <label>Курс (1 <span id="rateFromLabel">USDT</span> = <span id="rateToLabel">RUB</span>) — можно править вручную</label>
+      <input id="rate" type="number" value="90" min="0" step="any">
+
+      <div class="chips">
+        <button class="chip" id="refresh">↻ Обновить с биржи Bybit</button>
+      </div>
+      <div class="sub" id="spreadSourceHint">Спред и курс синхронизируются с биржей Bybit и FX API.</div>
     </div>
 
-    <div class="result-hero">
-      <div class="hero-main-label">Реальная чистая сумма на руки</div>
-      <div class="hero-main-value num" id="resNetAmount">0.00 USDT</div>
-
-      <div class="hero-metrics-grid num">
-        <div class="metric-box">
-          <div class="m-label">По чистому курсу (без издержек)</div>
-          <div class="m-val" id="resGrossAmount">0.00</div>
-        </div>
-        <div class="metric-box">
-          <div class="m-label">Потери на комиссиях и спреде</div>
-          <div class="m-val text-cost" id="resTotalLoss">-0.00 (0%)</div>
-        </div>
-        <div class="metric-box">
-          <div class="m-label">Эффективный курс с учётом издержек</div>
-          <div class="m-val text-accent" id="resEffectiveRate">0.00</div>
-        </div>
-      </div>
-
-      <div class="breakdown-bar">
-        <div class="bar-net" id="barNet" style="width:98%"></div>
-        <div class="bar-spread" id="barSpread" style="width:1%"></div>
-        <div class="bar-fee" id="barFee" style="width:1%"></div>
-      </div>
-      <div class="breakdown-legend num">
-        <span><i class="legend-dot" style="background:#34D399"></i>На руки: <b id="legNetPct">98%</b></span>
-        <span><i class="legend-dot" style="background:#FBBF24"></i>Спред: <b id="legSpreadPct">1%</b></span>
-        <span><i class="legend-dot" style="background:#F43F5E"></i>Комиссия + Газ: <b id="legFeePct">1%</b></span>
-      </div>
-
-      <div class="action-bar">
-        <button class="btn btn-primary" onclick="openSummaryModal()">📤 Поделиться / Карточка PNG</button>
-        <button class="btn btn-secondary" onclick="saveCurrentPreset()">★ В мои пресеты <span class="tag-pro" id="presetTagHint">PRO / 49 ₽</span></button>
-      </div>
-
-      <div class="native-cta" id="nativeExchangeCta"></div>
+    <div class="card span6">
+      <h2>Итог расчёта</h2>
+      <h3>Чистая сумма на руки</h3>
+      <div class="metric accent" id="netOut">—</div>
+      <div class="statrow"><span>Сумма по чистому курсу</span><b id="gross">—</b></div>
+      <div class="statrow"><span>Комиссия площадки</span><b id="feeOut">—</b></div>
+      <div class="statrow"><span>Спред / проскальзывание</span><b id="spreadOut">—</b></div>
+      <div class="statrow"><span>Комиссия сети</span><b id="networkOut">—</b></div>
+      <div class="statrow"><span>Всего издержек</span><b id="costOut" class="bad">—</b></div>
+      <div class="statrow"><span>Эффективный курс</span><b id="effRate" class="accent">—</b></div>
+      <div class="bar"><span class="net" id="netBar"></span><span class="fee" id="feeBar"></span></div>
+      <div class="sub" id="ratio">—</div>
     </div>
   </section>
 
-  <!-- ВКЛАДКА 2: СЕТИ И БЕЗОПАСНОСТЬ -->
-  <section id="tab-networks" class="tab-section hidden">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Подбор сети под задачу</div>
-          <div class="card-subtitle">Оптимальная сеть и главные ловушки при переводах</div>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Ваша задача перевода</label>
-        <div class="input-wrap">
-          <select id="networkTaskSelect" onchange="renderNetworkAdvice()">
-            <option value="stable_cheap">Перевод стейблкоинов (USDT / USDC) с минимальной комиссией</option>
-            <option value="eth_l2">Перевод ETH или работа с DeFi / L2</option>
-            <option value="fast_exchange">Быстрый перевод между биржами</option>
-            <option value="fiat_offramp">Подготовка к выводу в рубли / P2P</option>
-          </select>
-        </div>
-      </div>
-      <div id="networkAdviceResult" class="network-advice-box"></div>
+  <!-- 2. СЕТИ И БЕЗОПАСНОСТЬ -->
+  <section id="network" class="grid hidden">
+    <div class="card span6">
+      <h2>Подбор сети под задачу</h2>
+      <label>Сценарий перевода</label>
+      <select id="networkTask">
+        <option value="stable">Перевод стейблкоинов (USDT / USDC)</option>
+        <option value="eth">Перевод ETH / L2 (Arbitrum, Base)</option>
+        <option value="stake">Подготовка к стейкингу</option>
+        <option value="withdraw">Вывод с биржи / P2P</option>
+      </select>
+      <div class="notice" id="networkTip"></div>
     </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Чек-лист безопасности перед отправкой</div>
-          <div class="card-subtitle">Отметьте все 4 пункта перед подтверждением транзакции</div>
-        </div>
-        <span class="badge-status num" id="checklistCounter">0 / 4</span>
-      </div>
-
-      <label class="checklist-item">
-        <input type="checkbox" class="sec-check" onchange="updateChecklist()" />
-        <div>
-          <b>1. Сеть отправителя и сеть получателя полностью совпадают</b>
-          <div class="toggle-hint">Отправка USDT в TON без Memo или в Arbitrum на адрес ERC-20 часто приводит к потере средств.</div>
-        </div>
-      </label>
-      <label class="checklist-item">
-        <input type="checkbox" class="sec-check" onchange="updateChecklist()" />
-        <div>
-          <b>2. Проверены первые 6 и последние 6 символов адреса + Memo/Tag</b>
-          <div class="toggle-hint">Защита от подменщиков буфера обмена и ошибок при депозите XRP, TON, XLM.</div>
-        </div>
-      </label>
-      <label class="checklist-item">
-        <input type="checkbox" class="sec-check" onchange="updateChecklist()" />
-        <div>
-          <b>3. В кошельке есть нативная монета для оплаты газа</b>
-          <div class="toggle-hint">Для отправки USDT в сети BNB Smart Chain или Ethereum нужны BNB или ETH на комиссию.</div>
-        </div>
-      </label>
-      <label class="checklist-item">
-        <input type="checkbox" class="sec-check" onchange="updateChecklist()" />
-        <div>
-          <b>4. Для крупной суммы сделан тестовый микро-перевод</b>
-          <div class="toggle-hint">Отправка $5–10 первым шагом экономит 100% депозита при ошибке в реквизитах.</div>
-        </div>
-      </label>
-
-      <div class="native-cta" id="nativeWalletCta"></div>
+    <div class="card span6">
+      <h2>Чек-лист безопасности</h2>
+      <div id="checks"></div>
+      <div class="statrow"><span>Проверено пунктов</span><b id="checkCount">0 / 4</b></div>
+      <p class="sub">Для крупных сумм всегда делайте тестовый микро-перевод ($5–10).</p>
     </div>
   </section>
 
-  <!-- ВКЛАДКА 3: ФЬЮЧЕРСЫ / ПРОСАДКА / РЕАЛЬНЫЙ ПРОФИТ В ₽ -->
-  <section id="tab-drawdown" class="tab-section hidden">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Калькулятор фьючерсов и цены ликвидации</div>
-          <div class="card-subtitle">Изолированная маржа: точная ликвидация, объём позиции и комиссия</div>
-        </div>
+  <!-- 3. ФЬЮЧЕРСЫ / ПРОСАДКА / P&L -->
+  <section id="risk" class="grid hidden">
+    <div class="card span6">
+      <h2>Фьючерсы · Цена ликвидации</h2>
+      <div class="chips" style="margin-top:0;">
+        <button class="chip active" id="btnLong">▲ LONG</button>
+        <button class="chip" id="btnShort">▼ SHORT</button>
       </div>
-
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="field">
-          <label>Направление сделки</label>
-          <div class="segment-control">
-            <button class="segment-btn active-long" id="btnFutLong" onclick="setFutSide('long')">▲ LONG (Рост)</button>
-            <button class="segment-btn" id="btnFutShort" onclick="setFutSide('short')">▼ SHORT (Падение)</button>
-          </div>
-        </div>
-        <div class="field">
-          <label>Кредитное плечо (x1 – x100)</label>
-          <div class="input-wrap">
-            <input type="number" id="futLev" value="10" min="1" max="100" oninput="recalcFutures()" />
-            <span class="input-suffix">x</span>
-          </div>
-          <div class="chips-row">
-            <button class="chip" onclick="setFutLev(3)">x3</button>
-            <button class="chip" onclick="setFutLev(5)">x5</button>
-            <button class="chip" onclick="setFutLev(10)">x10</button>
-            <button class="chip" onclick="setFutLev(20)">x20</button>
-            <button class="chip" onclick="setFutLev(50)">x50</button>
-          </div>
-        </div>
+      <div class="row">
+        <div><label>Цена входа ($)</label><input id="futEntry" type="number" value="95000" min="0" step="any"></div>
+        <div><label>Плечо (x)</label><input id="futLev" type="number" value="10" min="1" max="100"></div>
       </div>
-
-      <div class="grid-3">
-        <div class="field">
-          <label>Цена входа ($)</label>
-          <div class="input-wrap"><input type="number" id="futEntry" value="95000" min="0" step="any" oninput="recalcFutures()" /></div>
-        </div>
-        <div class="field">
-          <label>Ваша маржа ($)</label>
-          <div class="input-wrap"><input type="number" id="futMargin" value="200" min="0" step="any" oninput="recalcFutures()" /><span class="input-suffix">$</span></div>
-        </div>
-        <div class="field">
-          <label>Комиссия (вход + выход, %)</label>
-          <div class="input-wrap"><input type="number" id="futFeePct" value="0.1" min="0" step="0.01" oninput="recalcFutures()" /><span class="input-suffix">%</span></div>
-        </div>
+      <div class="row">
+        <div><label>Маржа ($)</label><input id="futMargin" type="number" value="200" min="0" step="any"></div>
+        <div><label>Комиссия вход+выход (%)</label><input id="futFee" type="number" value="0.1" min="0" step="0.01"></div>
       </div>
-
-      <div class="hero-metrics-grid num" style="margin-top:12px;">
-        <div class="metric-box">
-          <div class="m-label">Ориентир цены ликвидации</div>
-          <div class="m-val text-cost" id="futLiqPrice">85 975.00 $</div>
-        </div>
-        <div class="metric-box">
-          <div class="m-label">Дистанция до ликвидации</div>
-          <div class="m-val text-warn" id="futLiqDist">-9.50%</div>
-        </div>
-        <div class="metric-box">
-          <div class="m-label">Объём позиции / Комиссия</div>
-          <div class="m-val text-accent" id="futPosInfo">2 000 $ / -2.00 $</div>
-        </div>
-      </div>
+      <h3>Ориентир ликвидации (Изолированная маржа)</h3>
+      <div class="metric bad" id="futLiq">—</div>
+      <div class="statrow"><span>Дистанция до ликвидации</span><b id="futDist" class="warn">—</b></div>
+      <div class="statrow"><span>Объём позиции / Комиссия</span><b id="futPos">—</b></div>
     </div>
 
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Реальная доходность в рублях (Крипта vs Курс $)</div>
-          <div class="card-subtitle">Сколько вы реально заработали в ₽ с учётом колебаний доллара</div>
-        </div>
+    <div class="card span6">
+      <h2>Просадка → Восстановление & P&L</h2>
+      <label>Глубина просадки, %</label>
+      <input id="drawdown" type="number" value="30" min="0" max="99.9">
+      <div class="statrow"><span>Нужный рост до безубытка</span><b id="recovery" class="accent">+42.86%</b></div>
+
+      <h3 style="margin-top:16px;">Базовый P&L сделки</h3>
+      <div class="row">
+        <div><label>Кол-во монет</label><input id="qty" type="number" value="2" min="0" step="any"></div>
+        <div><label>Цена входа</label><input id="entry" type="number" value="100" min="0" step="any"></div>
       </div>
-      <div class="grid-4">
-        <div class="field"><label>Вложили ($)</label><div class="input-wrap"><input type="number" id="rubInUsd" value="1000" min="0" oninput="recalcRubProfit()" /></div></div>
-        <div class="field"><label>Курс $ при покупке</label><div class="input-wrap"><input type="number" id="rubRateIn" value="95" min="1" step="0.1" oninput="recalcRubProfit()" /><span class="input-suffix">₽</span></div></div>
-        <div class="field"><label>Стало ($)</label><div class="input-wrap"><input type="number" id="rubOutUsd" value="1150" min="0" oninput="recalcRubProfit()" /></div></div>
-        <div class="field"><label>Курс $ при продаже</label><div class="input-wrap"><input type="number" id="rubRateOut" value="90" min="1" step="0.1" oninput="recalcRubProfit()" /><span class="input-suffix">₽</span></div></div>
+      <div class="row">
+        <div><label>Цена выхода</label><input id="target" type="number" value="130" min="0" step="any"></div>
+        <div><label>Комиссия продажи, %</label><input id="pfee" type="number" value="0.1" min="0" step="0.01"></div>
       </div>
-      <div class="hero-metrics-grid num" style="margin-top:12px;">
-        <div class="metric-box"><div class="m-label">Прибыль в долларах</div><div class="m-val" id="rubProfitUsd">+150.00 $ (+15.0%)</div></div>
-        <div class="metric-box"><div class="m-label">Реальная прибыль в рублях</div><div class="m-val text-profit" id="rubProfitRub">+8 500 ₽ (+8.9%)</div></div>
-        <div class="metric-box"><div class="m-label">Влияние курса валют</div><div class="m-val text-warn" id="rubFxImpact">-5 750 ₽</div></div>
+      <div class="metric good" id="pnl">+59.74</div>
+      <div class="statrow"><span>Чистая доходность</span><b id="pnlpct">+29.87%</b></div>
+    </div>
+  </section>
+
+  <!-- 4. DCA / СТЕЙКИНГ -->
+  <section id="dca" class="grid hidden">
+    <div class="card span6">
+      <h2>DCA · Усреднение позиции</h2>
+      <div class="row">
+        <div><label>Текущая позиция, монет</label><input id="dcaQty" type="number" value="1" min="0" step="any"></div>
+        <div><label>Текущая средняя цена</label><input id="dcaAvg" type="number" value="100" min="0" step="any"></div>
       </div>
+      <div class="row">
+        <div><label>Докупка 1: монет</label><input id="buy1q" type="number" value="1" min="0" step="any"></div>
+        <div><label>Цена 1</label><input id="buy1p" type="number" value="80" min="0" step="any"></div>
+      </div>
+      <div class="row">
+        <div><label>Докупка 2: монет</label><input id="buy2q" type="number" value="0" min="0" step="any"></div>
+        <div><label>Цена 2</label><input id="buy2p" type="number" value="60" min="0" step="any"></div>
+      </div>
+      <h3>Новая средняя цена</h3>
+      <div class="metric accent" id="newAvg">90.00</div>
+      <div class="sub" id="dcaTotal"></div>
     </div>
 
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Просадка → Восстановление, DCA и Стейкинг</div>
-        </div>
+    <div class="card span6">
+      <h2>Staking · APR / APY</h2>
+      <label>Вложенная сумма</label>
+      <input id="stakeAmt" type="number" value="1000" min="0" step="any">
+      <div class="row">
+        <div><label>APR, %</label><input id="apr" type="number" value="12" min="0" step="0.1"></div>
+        <div><label>Период, дней</label><input id="days" type="number" value="365" min="1"></div>
       </div>
-      <div class="grid-2" style="margin-bottom:14px;">
-        <div class="field">
-          <label>Глубина просадки (%)</label>
-          <div class="input-wrap"><input type="number" id="ddDropPct" value="50" min="0" max="99.9" step="0.5" oninput="recalcDrawdown()" /><span class="input-suffix">%</span></div>
-          <div class="chips-row">
-            <button class="chip" onclick="setDd(10)">-10%</button>
-            <button class="chip" onclick="setDd(25)">-25%</button>
-            <button class="chip" onclick="setDd(50)">-50%</button>
-            <button class="chip" onclick="setDd(75)">-75%</button>
-            <button class="chip" onclick="setDd(90)">-90%</button>
-          </div>
-        </div>
-        <div class="metric-box" style="display:flex; flex-direction:column; justify-content:center;">
-          <div class="m-label">Необходимый рост до безубытка</div>
-          <div class="m-val text-warn num" style="font-size:24px;" id="ddRecoveryPct">+100.00%</div>
-          <div class="toggle-hint" id="ddNote">После падения вдвое актив должен вырасти в 2 раза.</div>
-        </div>
-      </div>
+      <label>Частота реинвестирования</label>
+      <select id="compound">
+        <option value="1">1 · ежегодно</option>
+        <option value="12">12 · ежемесячно</option>
+        <option value="365" selected>365 · ежедневно</option>
+      </select>
+      <h3>Расчётный итог</h3>
+      <div class="metric accent" id="stakeResult">—</div>
+      <div class="statrow"><span>Чистый доход</span><b id="stakeProfit" class="good">—</b></div>
+    </div>
+  </section>
 
-      <div class="grid-2">
-        <div class="field">
-          <label>DCA 1-я покупка: сумма ($) и цена</label>
-          <div class="grid-2-mobile">
-            <div class="input-wrap"><input type="number" id="dcaSum1" value="500" min="0" oninput="recalcBasicDca()" /><span class="input-suffix">$</span></div>
-            <div class="input-wrap"><input type="number" id="dcaPrice1" value="100" min="0" oninput="recalcBasicDca()" /><span class="input-suffix">Цена</span></div>
-          </div>
-        </div>
-        <div class="field">
-          <label>DCA докупка: сумма ($) и цена</label>
-          <div class="grid-2-mobile">
-            <div class="input-wrap"><input type="number" id="dcaSum2" value="500" min="0" oninput="recalcBasicDca()" /><span class="input-suffix">$</span></div>
-            <div class="input-wrap"><input type="number" id="dcaPrice2" value="60" min="0" oninput="recalcBasicDca()" /><span class="input-suffix">Цена</span></div>
-          </div>
-        </div>
+  <!-- 5. МАРШРУТЫ (PRO) -->
+  <section id="routes" class="grid hidden">
+    <div class="card span6">
+      <h2>Конструктор маршрута</h2>
+      <div class="row">
+        <div><label>Стартовая сумма ($)</label><input id="routeAmount" type="number" value="1000" min="0" step="any"></div>
+        <div><label>Прямой путь: комиссия (%)</label><input id="directFeePct" type="number" value="0.3" min="0" step="0.05"></div>
       </div>
-      <div class="hero-metrics-grid num" style="margin-top:10px; margin-bottom:14px;">
-        <div class="metric-box"><div class="m-label">Новая средняя цена</div><div class="m-val text-accent" id="dcaAvgPrice">75.00 $</div></div>
-        <div class="metric-box"><div class="m-label">Всего монет</div><div class="m-val" id="dcaTotalCoins">13.3333</div></div>
-        <div class="metric-box"><div class="m-label">Рост от докупки до б/у</div><div class="m-val text-profit" id="dcaToBreakeven">+25.00%</div></div>
-      </div>
+      <label>Количество шагов цепочки (2–4)</label>
+      <select id="steps"><option value="2">2 шага</option><option value="3" selected>3 шага</option><option value="4">4 шага</option></select>
+      <div id="routeInputs"></div>
+    </div>
 
-      <div class="grid-3">
-        <div class="field"><label>Стейкинг: депозит</label><div class="input-wrap"><input type="number" id="stkAmount" value="1000" min="0" oninput="recalcStaking()" /></div></div>
-        <div class="field"><label>Ставка APR (%)</label><div class="input-wrap"><input type="number" id="stkApr" value="12" min="0" step="0.1" oninput="recalcStaking()" /><span class="input-suffix">%</span></div></div>
-        <div class="field"><label>Срок (дней)</label><div class="input-wrap"><input type="number" id="stkDays" value="365" min="1" oninput="recalcStaking()" /><span class="input-suffix">дн.</span></div></div>
-      </div>
-      <div class="hero-metrics-grid num" style="margin-top:10px;">
-        <div class="metric-box"><div class="m-label">Без реинвеста (APR)</div><div class="m-val" id="stkSimple">+120.00</div></div>
-        <div class="metric-box"><div class="m-label">С ежедн. реинвестом (APY)</div><div class="m-val text-profit" id="stkCompound">+127.47</div></div>
-        <div class="metric-box"><div class="m-label">Эффективная APY</div><div class="m-val text-accent" id="stkApyRate">12.75%</div></div>
+    <div class="card span6 lock-wrap">
+      <div id="lock-routes"></div>
+      <div id="res-routes">
+        <h2>Итог маршрута</h2>
+        <div class="metric accent" id="routeNet">—</div>
+        <div class="statrow"><span>Суммарные издержки цепочки</span><b id="routeCosts" class="bad">—</b></div>
+        <div class="statrow"><span>Прямой маршрут (для сравнения)</span><b id="directNet">—</b></div>
+        <div id="routeVerdict" class="notice"></div>
       </div>
     </div>
   </section>
 
-  <!-- ВКЛАДКА 4: ЦЕПОЧКИ И МОСТЫ -->
-  <section id="tab-routes" class="tab-section hidden">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Конструктор цепочек конвертаций и мостов</div>
-          <div class="card-subtitle">Настройте 2–4 звена — система рассчитает накопительные потери и точку окупаемости</div>
+  <!-- 6. TRADING TOOLKIT (PRO) -->
+  <section id="trade" class="grid hidden">
+    <div class="card span6">
+      <h2>TP-лесенка (фиксация прибыли)</h2>
+      <div class="row">
+        <div><label>Количество монет</label><input id="tpQty" type="number" value="3" min="0" step="any"></div>
+        <div><label>Цена входа</label><input id="tpEntry" type="number" value="100" min="0" step="any"></div>
+      </div>
+      <div class="row">
+        <div><label>TP1 цена</label><input id="tp1" type="number" value="120" min="0" step="any"></div>
+        <div><label>Продать %</label><input id="tp1pct" type="number" value="25" min="0" max="100"></div>
+      </div>
+      <div class="row">
+        <div><label>TP2 цена</label><input id="tp2" type="number" value="140" min="0" step="any"></div>
+        <div><label>Продать %</label><input id="tp2pct" type="number" value="25" min="0" max="100"></div>
+      </div>
+      <div class="row">
+        <div><label>TP3 цена</label><input id="tp3" type="number" value="160" min="0" step="any"></div>
+        <div><label>Продать %</label><input id="tp3pct" type="number" value="50" min="0" max="100"></div>
+      </div>
+      <div class="lock-wrap" style="margin-top:10px;">
+        <div id="lock-trade1"></div>
+        <div id="res-trade1">
+          <h3>Прибыль по лесенке</h3>
+          <div class="metric accent" id="tpProfit">—</div>
+          <div class="sub" id="tpRemain"></div>
         </div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:12px;">
-        <div class="field"><label>Стартовый капитал ($)</label><div class="input-wrap"><input type="number" id="rtStartUsd" value="1000" min="0" oninput="recalcRoute()" /><span class="input-suffix">$</span></div></div>
-        <div class="field"><label>Ожидаемая арбитражная/курсовая выгода (%)</label><div class="input-wrap"><input type="number" id="rtExpectedGainPct" value="1.8" step="0.1" oninput="recalcRoute()" /><span class="input-suffix">%</span></div></div>
-      </div>
-
-      <div id="routeStepsContainer"></div>
-
-      <div class="action-bar">
-        <button class="btn btn-secondary" onclick="addRouteStep()">+ Добавить звено (до 4)</button>
-        <button class="btn btn-secondary" onclick="resetRouteSteps()">Сбросить маршрут</button>
       </div>
     </div>
 
-    <div class="soft-lock-wrap">
-      <div id="overlay-route_builder"></div>
-      <div id="result-route_builder" class="result-hero">
-        <div class="hero-main-label">Итог после прохождения всей цепочки</div>
-        <div class="hero-main-value num" id="rtFinalUsd">1 004.50 $</div>
-        <div class="hero-metrics-grid num">
-          <div class="metric-box"><div class="m-label">Суммарные издержки звеньев</div><div class="m-val text-cost" id="rtTotalFees">-13.50 $ (1.35%)</div></div>
-          <div class="metric-box"><div class="m-label">Точка безубыточности</div><div class="m-val text-warn" id="rtBreakevenPct">+1.37%</div></div>
-          <div class="metric-box"><div class="m-label">Чистый результат</div><div class="m-val" id="rtNetProfit">+4.50 $</div></div>
+    <div class="card span6">
+      <h2>Размер позиции от риска</h2>
+      <label>Бюджет риска ($ / ₽)</label>
+      <input id="riskBudget" type="number" value="50" min="0" step="any">
+      <div class="row">
+        <div><label>Стоп-лосс, %</label><input id="stopPct" type="number" value="5" min="0.1" step="0.1"></div>
+        <div><label>Цель, %</label><input id="rewardPct" type="number" value="15" min="0" step="0.1"></div>
+      </div>
+      <div class="lock-wrap" style="margin-top:10px;">
+        <div id="lock-trade2"></div>
+        <div id="res-trade2">
+          <h3>Рекомендуемый размер позиции</h3>
+          <div class="metric accent" id="positionSize">—</div>
+          <div class="statrow"><span>Risk / Reward</span><b id="rr">—</b></div>
         </div>
-        <div id="rtVerdictBox" class="verdict-alert verdict-ok"></div>
+      </div>
+    </div>
+
+    <div class="card span12">
+      <h2>Сетка ордеров (авто-пересчёт)</h2>
+      <div class="row">
+        <div><label>Нижняя цена</label><input id="gridLow" type="number" value="80" min="0" step="any"></div>
+        <div><label>Верхняя цена</label><input id="gridHigh" type="number" value="120" min="0" step="any"></div>
+        <div><label>Кол-во ордеров (2–20)</label><input id="gridN" type="number" value="5" min="2" max="20"></div>
+        <div><label>Общий бюджет</label><input id="gridBudget" type="number" value="500" min="0" step="any"></div>
+      </div>
+      <div class="lock-wrap" style="margin-top:10px;">
+        <div id="lock-grid"></div>
+        <div id="res-grid"><div id="gridTable"></div></div>
       </div>
     </div>
   </section>
 
-  <!-- ВКЛАДКА 5: РИСК / TP-ЛЕСЕНКА / НАЛОГ -->
-  <section id="tab-tprisk" class="tab-section hidden">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Калькулятор размера позиции от бюджета риска</div>
-          <div class="card-subtitle">Сколько вложить в сделку, чтобы при стопе потерять ровно заданный лимит</div>
-        </div>
-      </div>
-
-      <div class="grid-3">
-        <div class="field"><label>Депозит ($)</label><div class="input-wrap"><input type="number" id="rkDeposit" value="2000" min="0" oninput="recalcTpRisk()" /><span class="input-suffix">$</span></div></div>
-        <div class="field"><label>Риск на сделку (%)</label><div class="input-wrap"><input type="number" id="rkRiskPct" value="2" min="0" step="0.25" oninput="recalcTpRisk()" /><span class="input-suffix">%</span></div></div>
-        <div class="field"><label>Дистанция до Стопа (%)</label><div class="input-wrap"><input type="number" id="rkStopPct" value="5" min="0.1" step="0.5" oninput="recalcTpRisk()" /><span class="input-suffix">%</span></div></div>
-      </div>
-
-      <div class="soft-lock-wrap" style="margin-top:12px;">
-        <div id="overlay-tp_risk"></div>
-        <div id="result-tp_risk">
-          <div class="hero-metrics-grid num">
-            <div class="metric-box"><div class="m-label">Макс. убыток в деньгах</div><div class="m-val text-cost" id="rkMaxLossUsd">40.00 $</div></div>
-            <div class="metric-box"><div class="m-label">Рекомендуемый объём позиции</div><div class="m-val text-accent" id="rkPositionUsd">800.00 $</div></div>
-            <div class="metric-box"><div class="m-label">Доля от депозита</div><div class="m-val" id="rkDepositShare">40.0%</div></div>
-          </div>
-        </div>
-      </div>
+  <!-- 7. НАСТРОЙКИ И ПАНЕЛЬ ТЕСТИРОВАНИЯ -->
+  <section id="settings" class="grid hidden">
+    <div class="card span6">
+      <h2>Источники онлайн-данных</h2>
+      <div class="statrow"><span>Крипто-котировки и спред</span><b class="good">Bybit Public API v5</b></div>
+      <div class="statrow"><span>Валюты (RUB / EUR / USD)</span><b class="good">FX Open API + CoinGecko</b></div>
+      <p class="sub" style="margin-top:10px;">Курсы кэшируются в браузере на случай временной недоступности сети.</p>
+      <div class="chips"><button class="chip" id="clearCache">Очистить локальный кэш</button></div>
     </div>
 
-    <div class="card">
-      <div class="card-header">
-        <div><div class="card-title">Take-Profit лесенка (3 цели) + Калькулятор НДФЛ РФ</div></div>
-      </div>
-
-      <div class="grid-2" style="margin-bottom:10px;">
-        <div class="field"><label>Цена входа ($)</label><div class="input-wrap"><input type="number" id="tpEntry" value="100" min="0.0001" oninput="recalcTpRisk()" /></div></div>
-        <div class="field"><label>Объём входа ($)</label><div class="input-wrap"><input type="number" id="tpInvest" value="1000" min="0" oninput="recalcTpRisk()" /></div></div>
-      </div>
-
-      <div class="grid-3">
-        <div class="step-card">
-          <div class="step-badge">Цель 1</div>
-          <div class="field"><label>Цена ($)</label><div class="input-wrap"><input type="number" id="tp1Price" value="115" min="0" oninput="recalcTpRisk()" /></div></div>
-          <div class="field" style="margin-top:6px;"><label>Доля (%)</label><div class="input-wrap"><input type="number" id="tp1Pct" value="30" min="0" max="100" oninput="recalcTpRisk()" /></div></div>
-        </div>
-        <div class="step-card">
-          <div class="step-badge">Цель 2</div>
-          <div class="field"><label>Цена ($)</label><div class="input-wrap"><input type="number" id="tp2Price" value="130" min="0" oninput="recalcTpRisk()" /></div></div>
-          <div class="field" style="margin-top:6px;"><label>Доля (%)</label><div class="input-wrap"><input type="number" id="tp2Pct" value="40" min="0" max="100" oninput="recalcTpRisk()" /></div></div>
-        </div>
-        <div class="step-card">
-          <div class="step-badge">Цель 3</div>
-          <div class="field"><label>Цена ($)</label><div class="input-wrap"><input type="number" id="tp3Price" value="160" min="0" oninput="recalcTpRisk()" /></div></div>
-          <div class="field" style="margin-top:6px;"><label>Доля (%)</label><div class="input-wrap"><input type="number" id="tp3Pct" value="30" min="0" max="100" oninput="recalcTpRisk()" /></div></div>
-        </div>
-      </div>
-
-      <div class="soft-lock-wrap" style="margin-top:12px;">
-        <div id="overlay-tp_risk_2"></div>
-        <div id="result-tp_risk_2">
-          <div class="hero-metrics-grid num">
-            <div class="metric-box"><div class="m-label">Прибыль по лесенке</div><div class="m-val text-profit" id="tpTotalProfit">+345.00 $ (+34.5%)</div></div>
-            <div class="metric-box"><div class="m-label">Средняя цена выхода</div><div class="m-val text-accent" id="tpAvgExit">134.50 $</div></div>
-            <div class="metric-box"><div class="m-label">Risk / Reward</div><div class="m-val" id="tpRR">1 : 6.90</div></div>
-          </div>
-        </div>
-      </div>
-
-      <div style="border-top:1px solid var(--surface-border); margin-top:16px; padding-top:14px;">
-        <div class="card-title" style="margin-bottom:10px;">Ориентировочный расчёт НДФЛ (13% / 15%) при выводе в ₽</div>
-        <div class="grid-2">
-          <div class="field"><label>Затраты на покупку (₽)</label><div class="input-wrap"><input type="number" id="taxBuyRub" value="500000" min="0" oninput="recalcTax()" /><span class="input-suffix">₽</span></div></div>
-          <div class="field"><label>Сумма продажи / вывода (₽)</label><div class="input-wrap"><input type="number" id="taxSellRub" value="850000" min="0" oninput="recalcTax()" /><span class="input-suffix">₽</span></div></div>
-        </div>
-        <div class="hero-metrics-grid num" style="margin-top:10px;">
-          <div class="metric-box"><div class="m-label">Налогооблагаемая прибыль</div><div class="m-val" id="taxProfitRub">350 000 ₽</div></div>
-          <div class="metric-box"><div class="m-label">Ориентир НДФЛ (13% / 15% > 2.4М)</div><div class="m-val text-cost" id="taxAmountRub">-45 500 ₽</div></div>
-          <div class="metric-box"><div class="m-label">Чистыми на руки после налога</div><div class="m-val text-profit" id="taxNetRub">804 500 ₽</div></div>
-        </div>
-      </div>
+    <div class="card span6">
+      <h2>Владелец · Тестирование доступа</h2>
+      <label>Режим доступа (сохраняется после перезагрузки)</label>
+      <select id="accessMode">
+        <option value="FREE">FREE (PRO-модули закрыты)</option>
+        <option value="PRO">Полный PRO (всё открыто)</option>
+      </select>
+      <div class="notice">В продакшене права доступа выдаются сервером после подтверждения оплаты через ЮKassa (самозанятый / НПД).</div>
     </div>
   </section>
 
-  <!-- ВКЛАДКА 6: СЕТКА / РЕБАЛАНС / ПРЕСЕТЫ -->
-  <section id="tab-grid" class="tab-section hidden">
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Симулятор сетки ордеров и расширенного DCA</div>
-          <div class="card-subtitle">Пошаговая таблица уровней набора позиции с мартингейлом</div>
-        </div>
-      </div>
+  <canvas id="pngCanvas" width="800" height="440" class="hidden"></canvas>
 
-      <div class="grid-3">
-        <div class="field"><label>Стартовая цена ($)</label><div class="input-wrap"><input type="number" id="grStartPrice" value="100" min="0.0001" oninput="recalcGrid()" /></div></div>
-        <div class="field"><label>Общий бюджет сетки ($)</label><div class="input-wrap"><input type="number" id="grBudget" value="1000" min="0" oninput="recalcGrid()" /></div></div>
-        <div class="field"><label>Кол-во ордеров (2–8)</label><div class="input-wrap"><input type="number" id="grOrders" value="5" min="2" max="8" oninput="recalcGrid()" /></div></div>
-      </div>
-
-      <div class="grid-2" style="margin-top:10px;">
-        <div class="field"><label>Шаг падения цены (%)</label><div class="input-wrap"><input type="number" id="grStepPct" value="5" min="0.5" step="0.5" oninput="recalcGrid()" /><span class="input-suffix">%</span></div></div>
-        <div class="field"><label>Множитель объёма</label><div class="input-wrap"><input type="number" id="grMult" value="1.2" step="0.1" min="1" max="2.5" oninput="recalcGrid()" /><span class="input-suffix">x</span></div></div>
-      </div>
-
-      <div class="soft-lock-wrap" style="margin-top:12px;">
-        <div id="overlay-dca_grid"></div>
-        <div id="result-dca_grid" class="table-wrap">
-          <table class="num">
-            <thead><tr><th>№</th><th>Цена ордера</th><th>Сумма</th><th>Монет</th><th>Средняя</th><th>До б/у</th></tr></thead>
-            <tbody id="gridTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Ребалансировка крипто-портфеля</div>
-          <div class="card-subtitle">Укажите текущие суммы и желаемые доли (%) — калькулятор скажет, что купить и продать</div>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table class="num">
-          <thead><tr><th>Актив</th><th>Текущая сумма ($)</th><th>Целевая доля (%)</th><th>Действие</th></tr></thead>
-          <tbody id="rebalanceBody"></tbody>
-        </table>
-      </div>
-      <div style="font-size:12px; color:var(--sub); margin-top:10px;" id="rebalanceTotalHint"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <div>
-          <div class="card-title">Мои сохранённые пресеты конвертера</div>
-          <div class="card-subtitle">Быстрая загрузка ваших рабочих связок</div>
-        </div>
-        <span class="tag-pro" id="presetsAccessBadge">49 ₽ / PRO</span>
-      </div>
-      <div id="savedPresetsList" style="font-size:12.5px; color:var(--sub);">Пока нет сохранённых пресетов.</div>
-    </div>
-  </section>
-
-  <!-- ЭКОСИСТЕМА -->
-  <div class="card">
-    <div class="card-header">
-      <div>
-        <div class="card-title">Экосистема AppLab и полезные сервисы</div>
-        <div class="card-subtitle">Другие практичные инструменты для личных финансов</div>
-      </div>
-    </div>
-    <div class="ecosystem-links" id="ecosystemLinksContainer"></div>
-    <div style="margin-top:12px; font-size:12px; color:var(--sub); font-weight:600;">Проверенные партнёрские сервисы:</div>
-    <div class="ecosystem-links" id="partnerLinksContainer"></div>
-  </div>
-
-  <!-- ДИСКЛЕЙМЕР -->
-  <div class="disclaimer">
-    <b>Правовая информация и дисклеймер:</b> Приложение «Крипто Стратег & Маршрутизатор» является исключительно аналитическим калькулятором для математического моделирования. Сервис <b>не осуществляет</b> обмен, покупку, продажу или хранение криптовалют и не является финансовым посредником. Все расчёты носят справочный характер и не являются индивидуальной инвестиционной рекомендацией (ИИР). Оплата программных модулей производится в рублях РФ самозанятому разработчику через ЮKassa с формированием чека НПД.
-  </div>
-
-  <!-- ПАНЕЛЬ ТЕСТИРОВАНИЯ ВЛАДЕЛЬЦА (открыта сразу; перед релизом добавьте класс hidden) -->
-  <div class="owner-panel" id="ownerPanel">
-    <div class="owner-panel-title">
-      <span>🛠 Панель тестирования владельца (переключение платных модулей)</span>
-      <span id="ownerModeState">Режим: FREE</span>
-    </div>
-    <div class="chips-row">
-      <button class="chip" onclick="ownerSetPlan('free')">Сбросить в FREE</button>
-      <button class="chip" onclick="ownerSetPlan('route_builder')">+ Маршрутизатор</button>
-      <button class="chip" onclick="ownerSetPlan('tp_risk')">+ Риск / TP / Налог</button>
-      <button class="chip" onclick="ownerSetPlan('dca_grid')">+ Сетка / Ребаланс</button>
-      <button class="chip" onclick="ownerSetPlan('presets_export')">+ Свои пресеты</button>
-      <button class="btn btn-pro" style="padding:7px 14px; font-size:12px; border-radius:99px;" onclick="ownerSetPlan('pro')">★ Включить полный PRO</button>
-    </div>
-  </div>
-</div>
-
-<!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ -->
-<div class="modal-backdrop" id="payModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <div class="card-title" id="payModalTitle">Разблокировка модуля</div>
-      <button class="modal-close" onclick="closeModal('payModal')">×</button>
-    </div>
-    <p id="payModalDesc" style="font-size:13px; color:var(--sub); margin-bottom:14px;"></p>
-
-    <div class="plan-box highlight" style="margin-bottom:14px;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <b id="paySelectedTitle" style="font-size:15px;">Полный PRO-доступ навсегда</b>
-        <span class="plan-price num" id="paySelectedPrice">249 ₽</span>
-      </div>
-      <div style="font-size:12.5px; color:var(--sub);" id="paySelectedPerks">Открывает все профессиональные модули без ограничений.</div>
-      <button class="btn btn-pro" style="width:100%;" onclick="startYooKassaPayment()">Оплатить в рублях через ЮKassa</button>
-    </div>
-
-    <div id="paySwitchOption" style="margin-bottom:14px; text-align:center;"></div>
-
-    <div style="border-top:1px solid var(--surface-border); padding-top:12px;">
-      <div style="font-size:12px; color:var(--sub); margin-bottom:6px; font-weight:600;">
-        Уже оплатили или есть ключ? (Для теста: <b>APPLAB-PRO</b>)
-      </div>
-      <div style="display:flex; gap:8px;">
-        <div class="input-wrap" style="flex:1;">
-          <input type="text" id="activationCodeInput" placeholder="Введите APPLAB-PRO" />
-        </div>
-        <button class="btn btn-primary" onclick="activateByCode()">Активировать</button>
-      </div>
-    </div>
-
-    <div style="font-size:11.5px; color:var(--sub); margin-top:14px; line-height:1.45;">
-      Оплачивая доступ, вы принимаете условия <a href="#" onclick="event.preventDefault(); openOfferModal();" style="color:var(--blue); font-weight:600;">Публичной оферты</a>. Приём платежей через ЮKassa (самозанятый / НПД).
-    </div>
-  </div>
-</div>
-
-<!-- МОДАЛЬНОЕ ОКНО ПУБЛИЧНОЙ ОФЕРТЫ (внутри приложения, без битых ссылок) -->
-<div class="modal-backdrop" id="offerModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <div class="card-title">Публичная оферта (AppLab)</div>
-      <button class="modal-close" onclick="closeModal('offerModal')">×</button>
-    </div>
-    <div style="font-size:12.5px; color:var(--sub); line-height:1.55; display:flex; flex-direction:column; gap:8px;">
-      <p><b>1. Предмет оферты:</b> Разработчик (плательщик НПД, самозанятый РФ) предоставляет пользователю неисключительную лицензию на использование расширенных расчётных модулей веб-приложения «Крипто Стратег & Маршрутизатор».</p>
-      <p><b>2. Оплата и доступ:</b> Оплата производится разово в рублях РФ через сервис ЮKassa. После оплаты чек НПД формируется автоматически, а доступ к выбранным модулям открывается бессрочно.</p>
-      <p><b>3. Отказ от ответственности:</b> Приложение является исключительно математическим калькулятором, не осуществляет операции с криптовалютами и не даёт инвестиционных рекомендаций.</p>
-    </div>
-    <div class="action-bar">
-      <button class="btn btn-primary" style="width:100%;" onclick="closeModal('offerModal')">Понятно</button>
-    </div>
-  </div>
-</div>
-
-<!-- МОДАЛЬНОЕ ОКНО СВОДКИ + PNG -->
-<div class="modal-backdrop" id="summaryModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <div class="card-title">Готовая сводка расчёта</div>
-      <button class="modal-close" onclick="closeModal('summaryModal')">×</button>
-    </div>
-    <textarea class="summary-textarea" id="summaryText" readonly></textarea>
-    <div class="action-bar" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-      <button class="btn btn-secondary" onclick="copySummaryText()">📋 Копировать текст</button>
-      <button class="btn btn-primary" onclick="downloadSummaryCardPng()">🖼 Скачать PNG</button>
-    </div>
-    <canvas id="shareCardCanvas" width="800" height="460" class="hidden"></canvas>
-  </div>
-</div>
+  <footer>
+    AppLab Crypto — справочно-аналитический калькулятор. Не осуществляет обмен, покупку или хранение криптовалют и не является индивидуальной инвестиционной рекомендацией (ИИР).
+    <br><br>
+    <a href="https://exkluzive88.github.io/ipoteka-strateg/" target="_blank">Ипотечный Стратег AppLab ↗</a> ·
+    <a href="https://vk.ru/app54954676" target="_blank">Приложение в ВК ↗</a>
+  </footer>
+</main>
 
 <script>
-  const APP_CONFIG = {
-    appName: "Крипто Стратег & Маршрутизатор",
-    appShortUrl: "exkluzive88.github.io/crypto-strateg",
-    billing: {
-      createPaymentEndpoint: "https://api.example-applab.ru/yookassa/create-payment",
-      demoActivationCodes: {
-        "APPLAB-PRO": "pro",
-        "ROUTE-79": "route_builder",
-        "RISK-69": "tp_risk",
-        "GRID-69": "dca_grid",
-        "PRESET-49": "presets_export"
-      },
-      proPlan: {
-        id: "pro",
-        title: "Полный PRO-доступ (все модули)",
-        priceRub: 249,
-        description: "Открывает конструктор цепочек, TP-лесенку, расчёт риска, калькулятор НДФЛ, сетку ордеров, ребалансировку и пресеты."
-      },
-      microModules: {
-        route_builder: { id: "route_builder", title: "Конструктор цепочек и мостов", priceRub: 79, description: "Пошаговый расчёт связок из 2–4 звеньев с учётом газа и окупаемости." },
-        tp_risk: { id: "tp_risk", title: "Риск, TP-лесенка и налог НДФЛ", priceRub: 69, description: "Объём входа от стопа, Risk/Reward, 3 цели фиксации и расчёт НДФЛ." },
-        dca_grid: { id: "dca_grid", title: "Сетка ордеров и Ребалансировка", priceRub: 69, description: "Таблица уровней усреднения с мартингейлом и выравнивание долей." },
-        presets_export: { id: "presets_export", title: "Свои пресеты и шаблоны", priceRub: 49, description: "Сохранение личных шаблонов комиссий и рабочих пар." }
-      }
-    },
-    nativePartners: {
-      exchange: { text: "Снизьте комиссию в сделке: откройте счёт на бирже со скидкой 20%.", btnLabel: "Биржа со скидкой ↗", url: "https://www.bybit.com/" },
-      wallet: { text: "Храните крупные суммы безопасно на холодном аппаратном кошельке.", btnLabel: "Выбрать кошелёк ↗", url: "https://tangem.com/" }
-    },
-    ecosystemLinks: [
-      { title: "Ипотечный Стратег (Веб)", url: "https://exkluzive88.github.io/ipoteka-strateg/" },
-      { title: "Ипотечный Стратег в ВК", url: "https://vk.ru/app54954676" }
-    ],
-    partnerLinks: [
-      { title: "Мониторинг BestChange", url: "https://www.bestchange.ru/" },
-      { title: "Аналитика газа (Gas Tracker)", url: "https://etherscan.io/gastracker" }
-    ],
-    assets: ["RUB", "USD", "EUR", "USDT", "USDC", "BTC", "ETH", "SOL", "TON", "BNB", "LINK", "XRP"],
-    fallbackRatesUsd: {
-      USD: 1, USDT: 1, USDC: 1, RUB: 0.0108, EUR: 1.08,
-      BTC: 94500, ETH: 3250, SOL: 185, TON: 5.4, BNB: 640, LINK: 18.5, XRP: 2.15
-    },
-    defaultNetworkFees: {
-      USDT: 1, USDC: 1, BTC: 0.00015, ETH: 0.0012, SOL: 0.005,
-      TON: 0.05, BNB: 0.0005, LINK: 0.15, XRP: 0.2, RUB: 0, USD: 0, EUR: 0
-    }
-  };
+  const ASSETS = ["USDT", "RUB", "BTC", "ETH", "SOL", "TON", "BNB", "USDC", "XRP", "LINK", "USD", "EUR"];
+  const FIAT = ["RUB", "USD", "EUR"];
+  const STABLES = ["USDT", "USDC"];
+  const DEFAULT_NET_FEE = { USDT: 1, USDC: 1, BTC: 0.00015, ETH: 0.0012, SOL: 0.005, TON: 0.05, BNB: 0.0005, XRP: 0.2, LINK: 0.15, RUB: 0, USD: 0, EUR: 0 };
 
-  let state = {
-    ratesUsd: { ...APP_CONFIG.fallbackRatesUsd },
-    ratesUpdatedAt: null,
-    platform: "Web",
-    userId: "guest_" + Math.random().toString(36).slice(2, 9),
-    futSide: "long",
-    access: { pro: false, modules: { route_builder: false, tp_risk: false, dca_grid: false, presets_export: false } },
-    routeSteps: [
-      { name: "Покупка USDT (P2P / Биржа)", feePct: 0.2, spreadPct: 0.15, fixedUsd: 0 },
-      { name: "Мост / Перевод в целевую сеть", feePct: 0.05, spreadPct: 0.05, fixedUsd: 1.5 },
-      { name: "DEX Своп в целевой токен", feePct: 0.3, spreadPct: 0.25, fixedUsd: 0.4 }
-    ],
-    rebalance: [
-      { sym: "BTC", current: 1200, targetPct: 50 },
-      { sym: "ETH", current: 500, targetPct: 25 },
-      { sym: "SOL", current: 200, targetPct: 15 },
-      { sym: "USDT", current: 100, targetPct: 10 }
-    ],
-    presets: []
-  };
+  let ratesUsd = { USD: 1, USDT: 1, USDC: 1, RUB: 0.0108, EUR: 1.08, BTC: 94500, ETH: 3250, SOL: 185, TON: 5.4, BNB: 640, XRP: 2.15, LINK: 18.5 };
+  let liveSpreadsPct = { BTC: 0.01, ETH: 0.01, SOL: 0.02, TON: 0.03, BNB: 0.02, XRP: 0.02, LINK: 0.03, USDT: 0.05, USDC: 0.05 };
+  let futSide = "long";
+  let accessMode = localStorage.getItem("applab_access_v2") || "FREE";
 
-  let activePayTarget = "pro";
-  let logoClickCount = 0;
-  let logoClickTimer = null;
+  const $ = id => document.getElementById(id);
 
-  function initPlatformSDK() {
-    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.initData) {
-      const tg = window.Telegram.WebApp;
-      tg.ready(); tg.expand();
-      state.platform = "Telegram Mini App";
-      if (tg.initDataUnsafe && tg.initDataUnsafe.user) state.userId = "tg_" + tg.initDataUnsafe.user.id;
-    } else if (window.vkBridge) {
-      window.vkBridge.send("VKWebAppInit").then(() => {
-        state.platform = "VK Mini App";
-        document.getElementById("platformBadge").textContent = state.platform;
-      }).catch(() => {});
-    }
-    document.getElementById("platformBadge").textContent = state.platform;
-
-    document.getElementById("brandLogoBtn").addEventListener("click", () => {
-      logoClickCount++;
-      clearTimeout(logoClickTimer);
-      if (logoClickCount >= 5) {
-        document.getElementById("ownerPanel").classList.toggle("hidden");
-        logoClickCount = 0;
-      } else {
-        logoClickTimer = setTimeout(() => { logoClickCount = 0; }, 1500);
-      }
-    });
+  function fmt(n, sym = "") {
+    if (!Number.isFinite(n)) return "—";
+    const isFiat = FIAT.includes(sym) || STABLES.includes(sym) || sym === "";
+    const dec = isFiat ? 2 : 6;
+    return n.toLocaleString("ru-RU", { minimumFractionDigits: dec, maximumFractionDigits: dec });
   }
 
-  function loadCachedRates() {
+  function smartNum(n) {
+    if (!Number.isFinite(n) || n === 0) return "0";
+    if (Math.abs(n) >= 100) return n.toFixed(2);
+    if (Math.abs(n) >= 1) return n.toFixed(4);
+    return n.toFixed(6);
+  }
+
+  /* ==========================================================================
+     ОНЛАЙН-ДАННЫЕ С РЕАЛЬНОЙ БИРЖИ BYBIT + FX API (RUB/EUR)
+     ========================================================================== */
+  async function fetchRealMarketData() {
+    $("status").className = "pill";
+    $("status").textContent = "Обновление Bybit...";
+    let gotCrypto = false, gotFx = false;
+
     try {
-      const cached = JSON.parse(localStorage.getItem("applab_crypto_rates"));
-      if (cached && cached.rates) {
-        state.ratesUsd = { ...APP_CONFIG.fallbackRatesUsd, ...cached.rates };
-        state.ratesUpdatedAt = cached.time;
+      // 1. Живые спотовые цены + реальный спред стакана (bid1/ask1) с Bybit
+      const bybitRes = await fetch("https://api.bybit.com/v5/market/tickers?category=spot");
+      if (bybitRes.ok) {
+        const json = await bybitRes.json();
+        const map = {};
+        (json.result?.list || []).forEach(t => { map[t.symbol] = t; });
+
+        ["BTC", "ETH", "SOL", "TON", "BNB", "XRP", "LINK", "USDC"].forEach(sym => {
+          const t = map[sym + "USDT"];
+          if (t && +t.lastPrice > 0) {
+            ratesUsd[sym] = +t.lastPrice;
+            const bid = +t.bid1Price, ask = +t.ask1Price;
+            if (bid > 0 && ask >= bid) {
+              liveSpreadsPct[sym] = Math.max(0.01, +(((ask - bid) / ask) * 100).toFixed(3));
+            }
+          }
+        });
+        gotCrypto = true;
       }
     } catch (e) {}
-    updateRatesTicker();
-  }
 
-  async function fetchLiveRates(manual = false) {
-    const label = document.getElementById("ratesSourceLabel");
-    label.textContent = "Обновление...";
     try {
-      const ids = "bitcoin,ethereum,solana,the-open-network,binancecoin,chainlink,ripple,tether,usd-coin";
-      const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd,rub,eur`);
-      if (!res.ok) throw new Error("API limit");
-      const data = await res.json();
-      if (data.bitcoin && data.tether) {
-        const usdtRub = data.tether.rub || 92.5;
-        const usdtEur = data.tether.eur || 0.92;
-        state.ratesUsd = {
-          USD: 1, USDT: data.tether.usd || 1, USDC: (data["usd-coin"] && data["usd-coin"].usd) || 1,
-          RUB: 1 / usdtRub, EUR: 1 / usdtEur,
-          BTC: data.bitcoin.usd, ETH: data.ethereum.usd, SOL: data.solana.usd,
-          TON: data["the-open-network"].usd, BNB: data.binancecoin.usd,
-          LINK: data.chainlink.usd, XRP: data.ripple.usd
-        };
-        state.ratesUpdatedAt = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
-        localStorage.setItem("applab_crypto_rates", JSON.stringify({ rates: state.ratesUsd, time: state.ratesUpdatedAt }));
-        label.textContent = `Live (${state.ratesUpdatedAt})`;
+      // 2. Живые курсы фиата (RUB, EUR к USD)
+      const fxRes = await fetch("https://open.er-api.com/v6/latest/USD");
+      if (fxRes.ok) {
+        const fx = await fxRes.json();
+        if (fx.rates?.RUB) ratesUsd.RUB = 1 / fx.rates.RUB;
+        if (fx.rates?.EUR) ratesUsd.EUR = 1 / fx.rates.EUR;
+        gotFx = true;
       }
-    } catch (e) {
-      label.textContent = state.ratesUpdatedAt ? `Кэш (${state.ratesUpdatedAt})` : "Офлайн-база";
-      if (manual) alert("Публичный API временно недоступен. Используются сохранённые курсы.");
-    }
-    updateRatesTicker();
-    recalcAll();
-  }
+    } catch (e) {}
 
-  function updateRatesTicker() {
-    const r = state.ratesUsd;
-    document.getElementById("ratesTicker").innerHTML = `
-      <span>BTC: <b>$${Math.round(r.BTC).toLocaleString("ru-RU")}</b></span>
-      <span>ETH: <b>$${Math.round(r.ETH).toLocaleString("ru-RU")}</b></span>
-      <span>SOL: <b>$${r.SOL.toFixed(1)}</b></span>
-      <span>TON: <b>$${r.TON.toFixed(2)}</b></span>
-      <span>USDT/RUB: <b>${(1 / r.RUB).toFixed(2)} ₽</b></span>
-    `;
-  }
-
-  function populateAssetSelects() {
-    const fromSel = document.getElementById("convFrom");
-    const toSel = document.getElementById("convTo");
-    APP_CONFIG.assets.forEach(sym => {
-      fromSel.add(new Option(sym, sym));
-      toSel.add(new Option(sym, sym));
-    });
-    fromSel.value = "RUB";
-    toSel.value = "USDT";
-  }
-
- function onAssetChange(keepInvertedRate = false) {
-    const from = document.getElementById("convFrom").value;
-    const to = document.getElementById("convTo").value;
-    document.getElementById("convNetFeeAsset").textContent = to;
-    document.getElementById("convNetworkFee").value = APP_CONFIG.defaultNetworkFees[to] ?? 0;
-
-    if (document.getElementById("useCustomRate").checked && !keepInvertedRate) {
-      const autoRate = state.ratesUsd[from] / state.ratesUsd[to];
-      document.getElementById("customRateInput").value = formatSmartNum(autoRate);
-    }
-    recalcAll();
-  }
-
-  function swapAssets() {
-    const f = document.getElementById("convFrom");
-    const t = document.getElementById("convTo");
-    const tmp = f.value;
-    f.value = t.value;
-    t.value = tmp;
-
-    if (document.getElementById("useCustomRate").checked) {
-      const cur = parseFloat(document.getElementById("customRateInput").value);
-      if (cur > 0) {
-        document.getElementById("customRateInput").value = formatSmartNum(1 / cur);
-      }
-      onAssetChange(true);
+    if (gotCrypto || gotFx) {
+      localStorage.setItem("applab_rates_v2", JSON.stringify({ ratesUsd, liveSpreadsPct, ts: Date.now() }));
+      const time = new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+      $("status").className = "pill live";
+      $("status").innerHTML = `<span class="dot-live"></span>Bybit Live · ${time}`;
+      applyPairDefaults(true);
     } else {
-      onAssetChange(false);
+      $("status").textContent = "Офлайн / Кэш";
     }
   }
 
-  function setConvAmount(val) { document.getElementById("convAmount").value = val; recalcAll(); }
+  function applyPairDefaults(updateRate = true) {
+    const from = $("from").value, to = $("to").value;
+    $("netFeeUnit").textContent = to;
+    $("rateFromLabel").textContent = from;
+    $("rateToLabel").textContent = to;
 
-  /* ИСПРАВЛЕНО: комиссия сети в пресетах переводится из USD в целевую монету */
-  function applyFeePreset(feePct, spreadPct, netFeeUsd) {
-    const to = document.getElementById("convTo").value;
-    const priceUsd = state.ratesUsd[to] || 1;
-    const fiat = ["RUB", "USD", "EUR"];
-    const netFeeInAsset = fiat.includes(to) ? 0 : +(netFeeUsd / priceUsd).toFixed(6);
-    document.getElementById("convFeePct").value = feePct;
-    document.getElementById("convSpreadPct").value = spreadPct;
-    document.getElementById("convNetworkFee").value = netFeeInAsset;
-    recalcAll();
-  }
-
-  function toggleCustomRate() {
-    const checked = document.getElementById("useCustomRate").checked;
-    document.getElementById("customRateBox").classList.toggle("hidden", !checked);
-    if (checked) {
-      const from = document.getElementById("convFrom").value;
-      const to = document.getElementById("convTo").value;
-      document.getElementById("customRateInput").value = formatSmartNum(state.ratesUsd[from] / state.ratesUsd[to]);
+    if (updateRate) {
+      const r = ratesUsd[from] / ratesUsd[to];
+      $("rate").value = smartNum(r);
+      // Подставляем реальный спред стакана Bybit для крипто-пар или 0.25% для фиата
+      const cryptoSym = !FIAT.includes(from) && !STABLES.includes(from) ? from : (!FIAT.includes(to) && !STABLES.includes(to) ? to : null);
+      if (FIAT.includes(from) || FIAT.includes(to)) {
+        $("spread").value = 0.25;
+        $("spreadSourceHint").textContent = "Для фиатных пар (RUB/EUR) подставлен типовой P2P-спред 0.25%.";
+      } else if (cryptoSym && liveSpreadsPct[cryptoSym]) {
+        $("spread").value = liveSpreadsPct[cryptoSym];
+        $("spreadSourceHint").textContent = `Живой спред стакана Bybit для ${cryptoSym}/USDT: ${liveSpreadsPct[cryptoSym]}%.`;
+      }
     }
-    recalcAll();
+    $("networkFee").value = DEFAULT_NET_FEE[to] ?? 0;
+    calcConvert();
   }
 
-  function formatSmartNum(val) {
-    if (!isFinite(val) || val === 0) return "0";
-    if (Math.abs(val) >= 100) return val.toFixed(2);
-    if (Math.abs(val) >= 1) return val.toFixed(4);
-    return val.toFixed(6);
+  /* ==========================================================================
+     1. КОНВЕРТЕР
+     ========================================================================== */
+  function calcConvert() {
+    const a = Math.max(0, +$("amount").value || 0);
+    const r = Math.max(0, +$("rate").value || 0);
+    const from = $("from").value, to = $("to").value;
+    const base = a * r;
+    const ef = Math.max(0, +$("exchangeFee").value || 0) / 100;
+    const sf = Math.max(0, +$("spread").value || 0) / 100;
+    const nf = Math.max(0, +$("networkFee").value || 0);
+
+    const sp = base * sf;
+    const fee = (base - sp) * ef;
+    const net = Math.max(0, base - sp - fee - nf);
+    const cost = Math.max(0, base - net);
+    const eff = a > 0 ? net / a : 0;
+
+    $("netOut").textContent = `${fmt(net, to)} ${to}`;
+    $("gross").textContent = `${fmt(base, to)} ${to}`;
+    $("feeOut").textContent = `${fmt(fee, to)} ${to}`;
+    $("spreadOut").textContent = `${fmt(sp, to)} ${to}`;
+    $("networkOut").textContent = `${fmt(nf, to)} ${to}`;
+    $("costOut").textContent = `-${fmt(cost, to)} (${base ? (cost / base * 100).toFixed(2) : "0.00"}%)`;
+    $("effRate").textContent = `1 ${from} = ${smartNum(eff)} ${to}`;
+
+    const netPct = base > 0 ? (net / base) * 100 : 0;
+    $("netBar").style.width = netPct + "%";
+    $("feeBar").style.width = (100 - netPct) + "%";
+    $("ratio").textContent = `Чистыми на руки: ${netPct.toFixed(2)}% · Потери: ${(100 - netPct).toFixed(2)}%`;
   }
 
-  function formatMoney(val, sym) {
-    const fiat = ["RUB", "USD", "EUR", "USDT", "USDC"];
-    const decimals = fiat.includes(sym) ? 2 : 6;
-    return val.toLocaleString("ru-RU", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + " " + sym;
-  }
-
-  function recalcAll() {
-    const amount = Math.max(0, parseFloat(document.getElementById("convAmount").value) || 0);
-    const from = document.getElementById("convFrom").value;
-    const to = document.getElementById("convTo").value;
-    const feePct = Math.max(0, parseFloat(document.getElementById("convFeePct").value) || 0);
-    const spreadPct = Math.max(0, parseFloat(document.getElementById("convSpreadPct").value) || 0);
-    const netFee = Math.max(0, parseFloat(document.getElementById("convNetworkFee").value) || 0);
-
-    const autoRate = state.ratesUsd[from] / state.ratesUsd[to];
-    document.getElementById("crFrom").textContent = from;
-    document.getElementById("crTo").textContent = to;
-    document.getElementById("autoRateDisplay").textContent = `Рыночный курс: 1 ${from} = ${formatSmartNum(autoRate)} ${to}`;
-
-    const useCustom = document.getElementById("useCustomRate").checked;
-    const rate = useCustom ? Math.max(0, parseFloat(document.getElementById("customRateInput").value) || autoRate) : autoRate;
-
-    const grossTo = amount * rate;
-    const spreadLossTo = grossTo * (spreadPct / 100);
-    const afterSpread = grossTo - spreadLossTo;
-    const feeLossTo = afterSpread * (feePct / 100);
-    const netTo = Math.max(0, afterSpread - feeLossTo - netFee);
-
-    const totalLossTo = Math.max(0, grossTo - netTo);
-    const totalLossPct = grossTo > 0 ? (totalLossTo / grossTo) * 100 : 0;
-    const effectiveRate = amount > 0 ? netTo / amount : 0;
-
-    document.getElementById("resNetAmount").textContent = formatMoney(netTo, to);
-    document.getElementById("resGrossAmount").textContent = formatMoney(grossTo, to);
-    document.getElementById("resTotalLoss").textContent = `-${formatSmartNum(totalLossTo)} ${to} (${totalLossPct.toFixed(2)}%)`;
-    document.getElementById("resEffectiveRate").textContent = `1 ${from} = ${formatSmartNum(effectiveRate)} ${to}`;
-
-    if (grossTo > 0) {
-      const pNet = Math.max(0, (netTo / grossTo) * 100);
-      const pSpread = Math.min(100 - pNet, (spreadLossTo / grossTo) * 100);
-      const pFee = Math.max(0, 100 - pNet - pSpread);
-      document.getElementById("barNet").style.width = pNet + "%";
-      document.getElementById("barSpread").style.width = pSpread + "%";
-      document.getElementById("barFee").style.width = pFee + "%";
-      document.getElementById("legNetPct").textContent = pNet.toFixed(1) + "%";
-      document.getElementById("legSpreadPct").textContent = pSpread.toFixed(2) + "%";
-      document.getElementById("legFeePct").textContent = pFee.toFixed(2) + "%";
-    }
-  }
-
-  const NETWORK_GUIDES = {
-    stable_cheap: { best: "TON / Arbitrum / Polygon / Solana ($0.01–$0.20) или TRC-20 (~$1)", gasCoin: "TON, ETH (Arbitrum), POL, SOL или TRX", trap: "Отправка USDT в ERC-20 (газ $3–$15) или на биржу в сети TON без обязательного Memo/Tag." },
-    eth_l2: { best: "Arbitrum One, Optimism или Base (< $0.05)", gasCoin: "Нативный ETH именно в выбранной L2-сети", trap: "Не путайте ETH в основной сети Ethereum с ETH в Arbitrum/Base." },
-    fast_exchange: { best: "Solana, TON, XRP или USDT (BEP-20 / Arbitrum)", gasCoin: "SOL, TON, XRP, BNB или ETH (Arb)", trap: "Проверьте, не закрыт ли ввод в выбранной сети на техработы на принимающей бирже." },
-    fiat_offramp: { best: "USDT в сети TRC-20, TON или BEP-20 (макс. ликвидность)", gasCoin: "TRX, TON или BNB", trap: "Всегда сверяйте сеть, которую указал контрагент. Перевод не в ту сеть часто невозвратен." }
+  /* ==========================================================================
+     2. СЕТИ И ЧЕК-ЛИСТ
+     ========================================================================== */
+  const TIPS = {
+    stable: "Оптимально: TON, Arbitrum, Polygon или Solana ($0.01–$0.20) либо TRC-20 (~$1). Избегайте ERC-20 для небольших сумм и не забывайте Memo/Tag при отправке в TON на биржу.",
+    eth: "Для ETH используйте L2-сети (Arbitrum One, Base, Optimism — газ < $0.05). Убедитесь, что принимающая биржа поддерживает выбранную L2-сеть.",
+    stake: "Проверяйте официальный домен протокола, период разблокировки (unstaking) и комиссию валидатора.",
+    withdraw: "Сверьте сеть вывода с сетью депозита и минимальную сумму зачисления. Сначала отправьте $5–10 тестом."
   };
 
-  function renderNetworkAdvice() {
-    const item = NETWORK_GUIDES[document.getElementById("networkTaskSelect").value];
-    document.getElementById("networkAdviceResult").innerHTML = `
-      <div style="font-weight:800; color:#92400E; margin-bottom:4px;">✅ Рекомендуемые сети: ${item.best}</div>
-      <div style="margin-bottom:4px;"><b>Монета для оплаты газа:</b> ${item.gasCoin}</div>
-      <div><b>⚠️ На чём ошибаются:</b> ${item.trap}</div>
-    `;
-  }
-
-  function updateChecklist() {
-    const checks = document.querySelectorAll(".sec-check");
-    let done = 0; checks.forEach(c => { if (c.checked) done++; });
-    const badge = document.getElementById("checklistCounter");
-    badge.textContent = `${done} / ${checks.length}`;
-    badge.classList.toggle("pro-active", done === checks.length);
-  }
-
-  function setFutSide(side) {
-    state.futSide = side;
-    document.getElementById("btnFutLong").className = "segment-btn" + (side === "long" ? " active-long" : "");
-    document.getElementById("btnFutShort").className = "segment-btn" + (side === "short" ? " active-short" : "");
-    recalcFutures();
-  }
-  function setFutLev(val) { document.getElementById("futLev").value = val; recalcFutures(); }
-
-  function recalcFutures() {
-    const entry = Math.max(0.0001, parseFloat(document.getElementById("futEntry").value) || 0);
-    const lev = Math.min(100, Math.max(1, parseFloat(document.getElementById("futLev").value) || 1));
-    const margin = Math.max(0, parseFloat(document.getElementById("futMargin").value) || 0);
-    const feePct = Math.max(0, parseFloat(document.getElementById("futFeePct").value) || 0);
-    const posSize = margin * lev;
-    const feeUsd = posSize * (feePct / 100);
+  /* ==========================================================================
+     3. ФЬЮЧЕРСЫ / ПРОСАДКА / P&L
+     ========================================================================== */
+  function calcFutures() {
+    const entry = Math.max(0.0001, +$("futEntry").value || 0);
+    const lev = Math.min(100, Math.max(1, +$("futLev").value || 1));
+    const margin = Math.max(0, +$("futMargin").value || 0);
+    const feePct = Math.max(0, +$("futFee").value || 0) / 100;
+    const pos = margin * lev;
+    const feeUsd = pos * feePct;
     const mmr = 0.005;
-    let liqPrice = state.futSide === "long"
-      ? entry * (1 - (1 / lev) + mmr + (feePct / 100))
-      : entry * (1 + (1 / lev) - mmr - (feePct / 100));
-    liqPrice = Math.max(0, liqPrice);
-    const distPct = entry > 0 ? ((liqPrice - entry) / entry) * 100 : 0;
 
-    document.getElementById("futLiqPrice").textContent = `${formatSmartNum(liqPrice)} $`;
-    document.getElementById("futLiqDist").textContent = `${distPct >= 0 ? "+" : ""}${distPct.toFixed(2)}%`;
-    document.getElementById("futPosInfo").textContent = `${Math.round(posSize).toLocaleString("ru-RU")} $ / -${feeUsd.toFixed(2)} $`;
+    let liq = futSide === "long"
+      ? entry * (1 - 1 / lev + mmr + feePct)
+      : entry * (1 + 1 / lev - mmr - feePct);
+    liq = Math.max(0, liq);
+    const dist = ((liq - entry) / entry) * 100;
+
+    $("futLiq").textContent = `${smartNum(liq)} $`;
+    $("futDist").textContent = `${dist >= 0 ? "+" : ""}${dist.toFixed(2)}%`;
+    $("futPos").textContent = `${Math.round(pos).toLocaleString("ru-RU")} $ / -${feeUsd.toFixed(2)} $`;
   }
 
-  function recalcRubProfit() {
-    const inUsd = Math.max(0, parseFloat(document.getElementById("rubInUsd").value) || 0);
-    const rateIn = Math.max(0.01, parseFloat(document.getElementById("rubRateIn").value) || 1);
-    const outUsd = Math.max(0, parseFloat(document.getElementById("rubOutUsd").value) || 0);
-    const rateOut = Math.max(0.01, parseFloat(document.getElementById("rubRateOut").value) || 1);
-
-    const profitUsd = outUsd - inUsd;
-    const profitUsdPct = inUsd > 0 ? (profitUsd / inUsd) * 100 : 0;
-    const spentRub = inUsd * rateIn;
-    const gotRub = outUsd * rateOut;
-    const profitRub = gotRub - spentRub;
-    const profitRubPct = spentRub > 0 ? (profitRub / spentRub) * 100 : 0;
-    const fxImpact = outUsd * (rateOut - rateIn);
-
-    const usdEl = document.getElementById("rubProfitUsd");
-    usdEl.textContent = `${profitUsd >= 0 ? "+" : ""}${profitUsd.toFixed(2)} $ (${profitUsdPct.toFixed(1)}%)`;
-    usdEl.className = "m-val " + (profitUsd >= 0 ? "text-profit" : "text-cost");
-
-    const rubEl = document.getElementById("rubProfitRub");
-    rubEl.textContent = `${profitRub >= 0 ? "+" : ""}${Math.round(profitRub).toLocaleString("ru-RU")} ₽ (${profitRubPct.toFixed(1)}%)`;
-    rubEl.className = "m-val " + (profitRub >= 0 ? "text-profit" : "text-cost");
-
-    const fxEl = document.getElementById("rubFxImpact");
-    fxEl.textContent = `${fxImpact >= 0 ? "+" : ""}${Math.round(fxImpact).toLocaleString("ru-RU")} ₽`;
-    fxEl.className = "m-val " + (fxImpact >= 0 ? "text-profit" : "text-warn");
+  function calcRisk() {
+    const d = Math.min(99.9, Math.max(0, +$("drawdown").value || 0));
+    $("recovery").textContent = `+${((1 / (1 - d / 100) - 1) * 100).toFixed(2)}%`;
+    const q = Math.max(0, +$("qty").value || 0);
+    const e = Math.max(0, +$("entry").value || 0);
+    const t = Math.max(0, +$("target").value || 0);
+    const f = Math.max(0, +$("pfee").value || 0) / 100;
+    const pnl = q * t * (1 - f) - q * e;
+    $("pnl").textContent = (pnl >= 0 ? "+" : "") + fmt(pnl);
+    $("pnl").className = "metric " + (pnl >= 0 ? "good" : "bad");
+    $("pnlpct").textContent = (q * e > 0 ? (pnl / (q * e) * 100).toFixed(2) : "0.00") + "%";
   }
 
-  function setDd(val) { document.getElementById("ddDropPct").value = val; recalcDrawdown(); }
-  function recalcDrawdown() {
-    let drop = Math.min(99.9, Math.max(0, parseFloat(document.getElementById("ddDropPct").value) || 0));
-    const rec = drop === 0 ? 0 : ((1 / (1 - drop / 100)) - 1) * 100;
-    document.getElementById("ddRecoveryPct").textContent = `+${rec.toFixed(2)}%`;
-    document.getElementById("ddNote").textContent = `После падения на ${drop}% актив должен вырасти в ${(1 + rec / 100).toFixed(2)} раза.`;
+  /* ==========================================================================
+     4. DCA / СТЕЙКИНГ
+     ========================================================================== */
+  function calcDca() {
+    const q = Math.max(0, +$("dcaQty").value || 0), a = Math.max(0, +$("dcaAvg").value || 0);
+    const q1 = Math.max(0, +$("buy1q").value || 0), p1 = Math.max(0, +$("buy1p").value || 0);
+    const q2 = Math.max(0, +$("buy2q").value || 0), p2 = Math.max(0, +$("buy2p").value || 0);
+    const total = q + q1 + q2, cost = q * a + q1 * p1 + q2 * p2;
+    $("newAvg").textContent = fmt(total ? cost / total : 0);
+    $("dcaTotal").textContent = `Всего монет: ${smartNum(total)} · Общая стоимость: ${fmt(cost)}`;
   }
 
-  function recalcBasicDca() {
-    const s1 = Math.max(0, parseFloat(document.getElementById("dcaSum1").value) || 0);
-    const p1 = Math.max(0.0001, parseFloat(document.getElementById("dcaPrice1").value) || 1);
-    const s2 = Math.max(0, parseFloat(document.getElementById("dcaSum2").value) || 0);
-    const p2 = Math.max(0.0001, parseFloat(document.getElementById("dcaPrice2").value) || 1);
-    const totalCoins = (s1 / p1) + (s2 / p2);
-    const avg = totalCoins > 0 ? (s1 + s2) / totalCoins : 0;
-    const toBe = avg > p2 ? ((avg - p2) / p2) * 100 : 0;
-    document.getElementById("dcaAvgPrice").textContent = `${formatSmartNum(avg)} $`;
-    document.getElementById("dcaTotalCoins").textContent = totalCoins.toFixed(4);
-    document.getElementById("dcaToBreakeven").textContent = `+${toBe.toFixed(2)}%`;
+  function calcStake() {
+    const a = Math.max(0, +$("stakeAmt").value || 0);
+    const apr = Math.max(0, +$("apr").value || 0) / 100;
+    const d = Math.max(0, +$("days").value || 0);
+    const n = +$("compound").value || 1;
+    const final = a * Math.pow(1 + apr / n, n * d / 365);
+    $("stakeResult").textContent = fmt(final);
+    $("stakeProfit").textContent = `+${fmt(final - a)}`;
   }
 
-  function recalcStaking() {
-    const amt = Math.max(0, parseFloat(document.getElementById("stkAmount").value) || 0);
-    const apr = Math.max(0, parseFloat(document.getElementById("stkApr").value) || 0);
-    const days = Math.max(0, parseFloat(document.getElementById("stkDays").value) || 0);
-    const r = apr / 100;
-    document.getElementById("stkSimple").textContent = `+${(amt * r * (days / 365)).toFixed(2)}`;
-    document.getElementById("stkCompound").textContent = `+${(amt * Math.pow(1 + r / 365, days) - amt).toFixed(2)}`;
-    document.getElementById("stkApyRate").textContent = `${((Math.pow(1 + r / 365, 365) - 1) * 100).toFixed(2)}%`;
-  }
-
-  function renderRouteSteps() {
-    document.getElementById("routeStepsContainer").innerHTML = state.routeSteps.map((st, idx) => `
-      <div class="step-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="step-badge">Звено ${idx + 1}</span>
-          ${state.routeSteps.length > 2 ? `<button class="btn-icon" onclick="removeRouteStep(${idx})">Удалить</button>` : ""}
-        </div>
-        <div class="grid-3">
-          <div class="field"><label>Этап / Операция</label><div class="input-wrap"><input type="text" value="${st.name}" oninput="updateRouteStep(${idx}, 'name', this.value)" /></div></div>
-          <div class="field"><label>Комиссия + Спред (%)</label><div class="input-wrap"><input type="number" min="0" step="0.05" value="${(st.feePct + st.spreadPct).toFixed(2)}" oninput="updateRouteStep(${idx}, 'totalPct', this.value)" /><span class="input-suffix">%</span></div></div>
-          <div class="field"><label>Газ / Фикс ($)</label><div class="input-wrap"><input type="number" min="0" step="0.1" value="${st.fixedUsd}" oninput="updateRouteStep(${idx}, 'fixedUsd', this.value)" /><span class="input-suffix">$</span></div></div>
-        </div>
+  /* ==========================================================================
+     5. МАРШРУТЫ (АВТО-ПЕРЕСЧЁТ)
+     ========================================================================== */
+  function buildRouteInputs() {
+    const n = +$("steps").value;
+    $("routeInputs").innerHTML = Array.from({ length: n }, (_, i) => `
+      <div class="row">
+        <div><label>Комиссия шага ${i + 1}, %</label><input class="routeFee" type="number" value="${i === 0 ? 0.2 : 0.15}" min="0" step="0.05"></div>
+        <div><label>Газ шага ${i + 1}, $</label><input class="routeGas" type="number" value="${i === 0 ? 1 : 0.5}" min="0" step="0.1"></div>
       </div>
     `).join("");
-    recalcRoute();
+    document.querySelectorAll(".routeFee, .routeGas").forEach(el => el.addEventListener("input", calcRoute));
+    calcRoute();
   }
 
-  function updateRouteStep(idx, key, val) {
-    if (key === "name") state.routeSteps[idx].name = val;
-    if (key === "totalPct") { state.routeSteps[idx].feePct = Math.max(0, parseFloat(val) || 0); state.routeSteps[idx].spreadPct = 0; }
-    if (key === "fixedUsd") state.routeSteps[idx].fixedUsd = Math.max(0, parseFloat(val) || 0);
-    recalcRoute();
-  }
-  function addRouteStep() { if (state.routeSteps.length >= 4) return; state.routeSteps.push({ name: "Вывод / Финальный своп", feePct: 0.1, spreadPct: 0.1, fixedUsd: 1 }); renderRouteSteps(); }
-  function removeRouteStep(idx) { if (state.routeSteps.length <= 2) return; state.routeSteps.splice(idx, 1); renderRouteSteps(); }
-  function resetRouteSteps() {
-    state.routeSteps = [
-      { name: "Покупка USDT (P2P / Биржа)", feePct: 0.2, spreadPct: 0.15, fixedUsd: 0 },
-      { name: "Мост / Перевод в целевую сеть", feePct: 0.05, spreadPct: 0.05, fixedUsd: 1.5 },
-      { name: "DEX Своп в целевой токен", feePct: 0.3, spreadPct: 0.25, fixedUsd: 0.4 }
-    ];
-    renderRouteSteps();
-  }
-
-  function recalcRoute() {
-    const startUsd = Math.max(0, parseFloat(document.getElementById("rtStartUsd").value) || 0);
-    const gainPct = parseFloat(document.getElementById("rtExpectedGainPct").value) || 0;
-    let current = startUsd;
-    state.routeSteps.forEach(st => {
-      const pct = Math.max(0, (st.feePct || 0) + (st.spreadPct || 0));
-      current = current * (1 - pct / 100) - Math.max(0, st.fixedUsd || 0);
+  function calcRoute() {
+    const start = Math.max(0, +$("routeAmount").value || 0);
+    const directPct = Math.max(0, +$("directFeePct").value || 0) / 100;
+    let amt = start;
+    const fees = document.querySelectorAll(".routeFee");
+    const gases = document.querySelectorAll(".routeGas");
+    fees.forEach((el, i) => {
+      const f = Math.max(0, +el.value || 0) / 100;
+      const g = Math.max(0, +gases[i].value || 0);
+      amt = Math.max(0, amt * (1 - f) - g);
     });
-    current = Math.max(0, current);
+    const direct = Math.max(0, start * (1 - directPct) - 1);
+    $("routeNet").textContent = "$" + fmt(amt);
+    $("routeCosts").textContent = "-$" + fmt(Math.max(0, start - amt));
+    $("directNet").textContent = "$" + fmt(direct);
 
-    const feesLostUsd = Math.max(0, startUsd - current);
-    const feesLostPct = startUsd > 0 ? (feesLostUsd / startUsd) * 100 : 0;
-    const breakevenPct = current > 0 ? ((startUsd / current) - 1) * 100 : 0;
-    const finalWithGain = current * (1 + gainPct / 100);
-    const netProfit = finalWithGain - startUsd;
-
-    document.getElementById("rtFinalUsd").textContent = `${finalWithGain.toFixed(2)} $`;
-    document.getElementById("rtTotalFees").textContent = `-${feesLostUsd.toFixed(2)} $ (${feesLostPct.toFixed(2)}%)`;
-    document.getElementById("rtBreakevenPct").textContent = `+${breakevenPct.toFixed(2)}%`;
-
-    const netEl = document.getElementById("rtNetProfit");
-    netEl.textContent = `${netProfit >= 0 ? "+" : ""}${netProfit.toFixed(2)} $`;
-    netEl.className = "m-val " + (netProfit >= 0 ? "text-profit" : "text-cost");
-
-    const verdict = document.getElementById("rtVerdictBox");
-    if (netProfit >= 0) {
-      verdict.className = "verdict-alert verdict-ok";
-      verdict.textContent = `✅ Маршрут окупается: чистый плюс +${netProfit.toFixed(2)} $ (выгода ${gainPct}% выше порога ${breakevenPct.toFixed(2)}%).`;
+    const v = $("routeVerdict");
+    if (amt >= direct) {
+      v.className = "notice ok";
+      v.textContent = `✅ Цепочка выгоднее прямого пути на $${fmt(amt - direct)}.`;
     } else {
-      verdict.className = "verdict-alert verdict-bad";
-      verdict.textContent = `⚠️ Убыточно: вы теряете ${Math.abs(netProfit).toFixed(2)} $. Нужно минимум +${breakevenPct.toFixed(2)}% разницы или меньше звеньев.`;
+      v.className = "notice bad";
+      v.textContent = `⚠️ Цепочка дороже прямого пути на $${fmt(direct - amt)}.`;
     }
   }
 
-  function recalcTpRisk() {
-    const dep = Math.max(0, parseFloat(document.getElementById("rkDeposit").value) || 0);
-    const riskPct = Math.max(0, parseFloat(document.getElementById("rkRiskPct").value) || 0);
-    const stopPct = Math.max(0.1, parseFloat(document.getElementById("rkStopPct").value) || 1);
-    const maxLoss = dep * (riskPct / 100);
-    const posSize = maxLoss / (stopPct / 100);
-    document.getElementById("rkMaxLossUsd").textContent = `${maxLoss.toFixed(2)} $`;
-    document.getElementById("rkPositionUsd").textContent = `${posSize.toFixed(2)} $`;
-    document.getElementById("rkDepositShare").textContent = `${(dep > 0 ? (posSize / dep) * 100 : 0).toFixed(1)}%`;
+  /* ==========================================================================
+     6. TRADING TOOLKIT (TP-ЛЕСЕНКА, РИСК, СЕТКА)
+     ========================================================================== */
+  function calcTrade() {
+    const q = Math.max(0, +$("tpQty").value || 0);
+    const e = Math.max(0, +$("tpEntry").value || 0);
+    const prices = [Math.max(0, +$("tp1").value || 0), Math.max(0, +$("tp2").value || 0), Math.max(0, +$("tp3").value || 0)];
+    const pcts = [Math.max(0, +$("tp1pct").value || 0), Math.max(0, +$("tp2pct").value || 0), Math.max(0, +$("tp3pct").value || 0)];
+    const totalPct = pcts.reduce((a, b) => a + b, 0);
 
-    const entry = Math.max(0.0001, parseFloat(document.getElementById("tpEntry").value) || 1);
-    const invest = Math.max(0, parseFloat(document.getElementById("tpInvest").value) || 0);
-    const totalCoins = invest / entry;
-    const targets = [
-      { p: Math.max(0, parseFloat(document.getElementById("tp1Price").value) || 0), share: Math.max(0, parseFloat(document.getElementById("tp1Pct").value) || 0) },
-      { p: Math.max(0, parseFloat(document.getElementById("tp2Price").value) || 0), share: Math.max(0, parseFloat(document.getElementById("tp2Pct").value) || 0) },
-      { p: Math.max(0, parseFloat(document.getElementById("tp3Price").value) || 0), share: Math.max(0, parseFloat(document.getElementById("tp3Pct").value) || 0) }
-    ];
-    let totalRevenue = 0, totalShare = 0;
-    targets.forEach(t => { totalRevenue += totalCoins * (t.share / 100) * t.p; totalShare += t.share; });
-
-    const profitUsd = totalRevenue - (invest * (totalShare / 100));
-    const profitPct = invest > 0 ? (profitUsd / invest) * 100 : 0;
-    const avgExit = totalCoins > 0 && totalShare > 0 ? totalRevenue / (totalCoins * (totalShare / 100)) : 0;
-    document.getElementById("tpTotalProfit").textContent = `${profitUsd >= 0 ? "+" : ""}${profitUsd.toFixed(2)} $ (${profitPct.toFixed(1)}%)`;
-    document.getElementById("tpAvgExit").textContent = `${avgExit.toFixed(2)} $`;
-    document.getElementById("tpRR").textContent = `1 : ${(profitPct / stopPct).toFixed(2)}`;
-  }
-
-  function recalcTax() {
-    const buy = Math.max(0, parseFloat(document.getElementById("taxBuyRub").value) || 0);
-    const sell = Math.max(0, parseFloat(document.getElementById("taxSellRub").value) || 0);
-    const profit = Math.max(0, sell - buy);
-    const threshold = 2400000;
-    const tax = profit <= threshold ? profit * 0.13 : threshold * 0.13 + (profit - threshold) * 0.15;
-    document.getElementById("taxProfitRub").textContent = `${Math.round(profit).toLocaleString("ru-RU")} ₽`;
-    document.getElementById("taxAmountRub").textContent = `-${Math.round(tax).toLocaleString("ru-RU")} ₽`;
-    document.getElementById("taxNetRub").textContent = `${Math.round(Math.max(0, sell - tax)).toLocaleString("ru-RU")} ₽`;
-  }
-
-  function recalcGrid() {
-    const startPrice = Math.max(0.0001, parseFloat(document.getElementById("grStartPrice").value) || 1);
-    const budget = Math.max(0, parseFloat(document.getElementById("grBudget").value) || 0);
-    const orders = Math.min(8, Math.max(2, parseInt(document.getElementById("grOrders").value) || 5));
-    const stepPct = Math.max(0.1, parseFloat(document.getElementById("grStepPct").value) || 5);
-    const mult = Math.max(1, parseFloat(document.getElementById("grMult").value) || 1);
-
-    let weights = [];
-    for (let i = 0; i < orders; i++) weights.push(Math.pow(mult, i));
-    const weightSum = weights.reduce((a, b) => a + b, 0);
-
-    let cumUsd = 0, cumCoins = 0, rowsHtml = "";
-    for (let i = 0; i < orders; i++) {
-      const price = startPrice * Math.pow(1 - stepPct / 100, i);
-      const orderUsd = budget * (weights[i] / weightSum);
-      const coins = orderUsd / price;
-      cumUsd += orderUsd; cumCoins += coins;
-      const avgPrice = cumCoins > 0 ? cumUsd / cumCoins : 0;
-      const reboundPct = ((avgPrice - price) / price) * 100;
-      rowsHtml += `<tr><td>#${i + 1}</td><td>${price.toFixed(2)} $</td><td>${orderUsd.toFixed(2)} $</td><td>${cumCoins.toFixed(4)}</td><td class="text-accent"><b>${avgPrice.toFixed(2)} $</b></td><td class="text-profit">+${reboundPct.toFixed(2)}%</td></tr>`;
+    let profit = 0, sold = 0;
+    for (let i = 0; i < 3; i++) {
+      const qty = q * pcts[i] / 100;
+      sold += qty;
+      profit += qty * (prices[i] - e);
     }
-    document.getElementById("gridTableBody").innerHTML = rowsHtml;
+    $("tpProfit").textContent = (profit >= 0 ? "+" : "") + fmt(profit);
+    $("tpProfit").className = "metric " + (profit >= 0 ? "good" : "bad");
+    $("tpRemain").innerHTML = totalPct > 100
+      ? `<span class="bad">⚠️ Сумма долей (${totalPct}%) превышает 100%!</span>`
+      : `Продано: ${smartNum(sold)} · Остаток: ${smartNum(Math.max(0, q - sold))} монет (${totalPct}% позиции)`;
   }
 
-  function renderRebalanceTable() {
-    const totalUsd = state.rebalance.reduce((s, a) => s + Math.max(0, parseFloat(a.current) || 0), 0);
-    const totalPct = state.rebalance.reduce((s, a) => s + Math.max(0, parseFloat(a.targetPct) || 0), 0);
-    document.getElementById("rebalanceBody").innerHTML = state.rebalance.map((item, idx) => {
-      const diff = totalUsd * ((parseFloat(item.targetPct) || 0) / 100) - (parseFloat(item.current) || 0);
-      let actionHtml = `<span style="color:var(--sub)">В балансе</span>`;
-      if (diff > 1) actionHtml = `<span class="text-profit"><b>Купить +${diff.toFixed(0)} $</b></span>`;
-      else if (diff < -1) actionHtml = `<span class="text-cost"><b>Продать ${diff.toFixed(0)} $</b></span>`;
-      return `<tr><td><b>${item.sym}</b></td><td><div class="input-wrap"><input type="number" min="0" value="${item.current}" oninput="updateRebalance(${idx}, 'current', this.value)" /></div></td><td><div class="input-wrap"><input type="number" min="0" max="100" value="${item.targetPct}" oninput="updateRebalance(${idx}, 'targetPct', this.value)" /></div></td><td>${actionHtml}</td></tr>`;
+  function calcPosition() {
+    const risk = Math.max(0, +$("riskBudget").value || 0);
+    const stop = Math.max(0.01, +$("stopPct").value || 1) / 100;
+    const reward = Math.max(0, +$("rewardPct").value || 0) / 100;
+    $("positionSize").textContent = fmt(risk / stop);
+    $("rr").textContent = `1 : ${(reward / stop).toFixed(2)}`;
+  }
+
+  function calcGrid() {
+    const lo = Math.max(0, +$("gridLow").value || 0);
+    const hi = Math.max(0, +$("gridHigh").value || 0);
+    const n = Math.min(20, Math.max(2, parseInt($("gridN").value) || 5));
+    const budget = Math.max(0, +$("gridBudget").value || 0);
+
+    if (hi <= lo) {
+      $("gridTable").innerHTML = `<div class="notice bad">Верхняя цена должна быть больше нижней.</div>`;
+      return;
+    }
+    const step = (hi - lo) / (n - 1);
+    const perOrder = budget / n;
+    const rows = Array.from({ length: n }, (_, i) => {
+      const price = lo + i * step;
+      return `<tr><td>#${i + 1}</td><td>${fmt(price)}</td><td>${fmt(perOrder)}</td><td>${price > 0 ? smartNum(perOrder / price) : "—"}</td></tr>`;
     }).join("");
-    document.getElementById("rebalanceTotalHint").innerHTML = `Общий портфель: <b>${totalUsd.toLocaleString("ru-RU")} $</b> • Сумма целевых долей: <b class="${totalPct === 100 ? 'text-profit' : 'text-cost'}">${totalPct}%</b> ${totalPct !== 100 ? '(должно быть 100%)' : '✓'}`;
-  }
-  function updateRebalance(idx, key, val) { state.rebalance[idx][key] = Math.max(0, parseFloat(val) || 0); renderRebalanceTable(); }
-
-  function hasAccess(moduleId) { return state.access.pro || !!state.access.modules[moduleId]; }
-  function loadPresets() { try { state.presets = JSON.parse(localStorage.getItem("applab_crypto_presets")) || []; } catch (e) { state.presets = []; } renderPresetsList(); }
-  function saveCurrentPreset() {
-    if (!hasAccess("presets_export")) { openPayModal("presets_export"); return; }
-    const from = document.getElementById("convFrom").value, to = document.getElementById("convTo").value;
-    const amount = document.getElementById("convAmount").value, feePct = document.getElementById("convFeePct").value;
-    const spreadPct = document.getElementById("convSpreadPct").value, netFee = document.getElementById("convNetworkFee").value;
-    state.presets.unshift({ id: Date.now(), title: `${amount} ${from} → ${to} (${feePct}%, газ ${netFee})`, from, to, amount, feePct, spreadPct, netFee });
-    localStorage.setItem("applab_crypto_presets", JSON.stringify(state.presets));
-    renderPresetsList();
-    alert("Пресет сохранён во вкладке «6. Сетка / Ребаланс / Пресеты».");
-  }
-  function applySavedPreset(id) {
-    const p = state.presets.find(x => x.id === id); if (!p) return;
-    document.getElementById("convFrom").value = p.from; document.getElementById("convTo").value = p.to;
-    document.getElementById("convAmount").value = p.amount; document.getElementById("convFeePct").value = p.feePct;
-    document.getElementById("convSpreadPct").value = p.spreadPct; document.getElementById("convNetworkFee").value = p.netFee;
-    document.getElementById("convNetFeeAsset").textContent = p.to;
-    recalcAll(); switchTab("converter");
-  }
-  function deleteSavedPreset(id) { state.presets = state.presets.filter(x => x.id !== id); localStorage.setItem("applab_crypto_presets", JSON.stringify(state.presets)); renderPresetsList(); }
-  function renderPresetsList() {
-    const box = document.getElementById("savedPresetsList");
-    if (!state.presets.length) { box.textContent = "Пока нет сохранённых пресетов. Настройте конвертер и нажмите «★ В мои пресеты»."; return; }
-    box.innerHTML = state.presets.map(p => `<div class="toggle-row" style="margin-bottom:6px;"><span style="font-weight:700;">${p.title}</span><div style="display:flex; gap:6px;"><button class="btn-icon" onclick="applySavedPreset(${p.id})">Загрузить</button><button class="btn-icon" onclick="deleteSavedPreset(${p.id})">×</button></div></div>`).join("");
+    $("gridTable").innerHTML = `<table><thead><tr><th>Ордер</th><th>Цена</th><th>Бюджет</th><th>Монет</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
 
-  function openSummaryModal() {
-    const amount = document.getElementById("convAmount").value, from = document.getElementById("convFrom").value;
-    const net = document.getElementById("resNetAmount").textContent, loss = document.getElementById("resTotalLoss").textContent;
-    const eff = document.getElementById("resEffectiveRate").textContent;
-    document.getElementById("summaryText").value = [
-      `📊 Расчёт: Крипто Стратег & Маршрутизатор`,
-      `──────────────────────────────`,
-      `Отдаём: ${amount} ${from}`,
-      `Чистыми на руки: ${net}`,
-      `Потери (комиссии + спред + газ): ${loss}`,
-      `Эффективный курс: ${eff}`,
-      `──────────────────────────────`,
-      `Сделано в AppLab (${APP_CONFIG.appShortUrl})`
-    ].join("\n");
-    document.getElementById("summaryModal").classList.add("open");
-  }
-  function copySummaryText() { const ta = document.getElementById("summaryText"); ta.select(); navigator.clipboard.writeText(ta.value).then(() => alert("Сводка скопирована!")); }
-  function openOfferModal() { document.getElementById("offerModal").classList.add("open"); }
-
-  function downloadSummaryCardPng() {
-    const canvas = document.getElementById("shareCardCanvas");
-    const ctx = canvas.getContext("2d");
-    const grad = ctx.createLinearGradient(0, 0, 800, 460);
-    grad.addColorStop(0, "#0F172A"); grad.addColorStop(0.55, "#1E1B4B"); grad.addColorStop(1, "#0F172A");
-    ctx.fillStyle = grad; ctx.fillRect(0, 0, 800, 460);
-    ctx.strokeStyle = "rgba(129, 140, 248, 0.35)"; ctx.lineWidth = 4; ctx.strokeRect(18, 18, 764, 424);
-    ctx.fillStyle = "#818CF8"; ctx.font = "bold 20px sans-serif"; ctx.fillText("КРИПТО СТРАТЕГ & МАРШРУТИЗАТОР • APPLAB", 48, 72);
-    ctx.fillStyle = "#CBD5E1"; ctx.font = "18px sans-serif"; ctx.fillText("Реальная чистая сумма на руки:", 48, 128);
-    ctx.fillStyle = "#34D399"; ctx.font = "bold 54px sans-serif"; ctx.fillText(document.getElementById("resNetAmount").textContent, 48, 195);
-    ctx.fillStyle = "#FFFFFF"; ctx.font = "22px sans-serif"; ctx.fillText(`Отдаём: ${document.getElementById("convAmount").value} ${document.getElementById("convFrom").value}`, 48, 265);
-    ctx.fillStyle = "#FB7185"; ctx.fillText(`Издержки: ${document.getElementById("resTotalLoss").textContent}`, 48, 305);
-    ctx.fillStyle = "#60A5FA"; ctx.fillText(`Эффективный курс: ${document.getElementById("resEffectiveRate").textContent}`, 48, 345);
-    ctx.fillStyle = "#94A3B8"; ctx.font = "16px sans-serif"; ctx.fillText(`Справочный расчёт (не ИИР) • ${APP_CONFIG.appShortUrl}`, 48, 410);
-    const link = document.createElement("a"); link.download = "crypto-strateg-calc.png"; link.href = canvas.toDataURL("image/png"); link.click();
-  }
-
-  function loadAccessState() { try { const saved = JSON.parse(localStorage.getItem("applab_crypto_access")); if (saved) state.access = saved; } catch (e) {} syncAccessUI(); }
-  function saveAccessState() { localStorage.setItem("applab_crypto_access", JSON.stringify(state.access)); syncAccessUI(); }
-
-  function renderSoftLock(overlayId, resultId, modId) {
-    const overlay = document.getElementById(overlayId), result = document.getElementById(resultId);
-    if (!overlay || !result) return;
-    if (hasAccess(modId)) { overlay.innerHTML = ""; result.classList.remove("soft-lock-blur"); }
-    else {
-      const mod = APP_CONFIG.billing.microModules[modId], pro = APP_CONFIG.billing.proPlan;
-      result.classList.add("soft-lock-blur");
-      overlay.innerHTML = `
-        <div class="soft-lock-overlay">
-          <div style="font-weight:800; font-size:15.5px;">🔒 Результат готов к просмотру</div>
-          <div style="font-size:12.5px; color:var(--sub); max-width:340px;">Откройте этот модуль навсегда за ${mod.priceRub} ₽ или весь PRO-пакет за ${pro.priceRub} ₽.</div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
-            <button class="btn btn-secondary" onclick="openPayModal('${modId}')">Открыть за ${mod.priceRub} ₽</button>
-            <button class="btn btn-pro" onclick="openPayModal('pro')">Всё сразу (PRO) — ${pro.priceRub} ₽</button>
-          </div>
-        </div>
-      `;
-    }
-  }
-
-  function syncAccessUI() {
-    const isPro = state.access.pro;
-    const badge = document.getElementById("accessStatusBadge"), ownerState = document.getElementById("ownerModeState");
-    if (isPro) { badge.textContent = "Тариф: PRO ★"; badge.classList.add("pro-active"); ownerState.textContent = "Режим: Полный PRO"; }
-    else {
-      const cnt = Object.values(state.access.modules).filter(Boolean).length;
-      badge.textContent = cnt > 0 ? `FREE + ${cnt} мод.` : "Тариф: FREE";
-      badge.classList.remove("pro-active");
-      ownerState.textContent = cnt > 0 ? `Режим: FREE + ${cnt} мод.` : "Режим: FREE";
-    }
-    ["route_builder", "tp_risk", "dca_grid"].forEach(modId => {
-      const unlocked = hasAccess(modId), tabBadge = document.getElementById("badge-" + modId);
-      if (tabBadge) { tabBadge.textContent = unlocked ? "ОТКРЫТО" : APP_CONFIG.billing.microModules[modId].priceRub + " ₽"; tabBadge.className = unlocked ? "tag-free" : "tag-pro"; }
+  /* ==========================================================================
+     ДОСТУП PRO И PNG-КАРТОЧКА
+     ========================================================================== */
+  function syncAccess() {
+    const isPro = accessMode === "PRO";
+    [["lock-routes", "res-routes"], ["lock-trade1", "res-trade1"], ["lock-trade2", "res-trade2"], ["lock-grid", "res-grid"]].forEach(([lId, rId]) => {
+      const lock = $(lId), res = $(rId);
+      if (isPro) {
+        lock.innerHTML = "";
+        res.classList.remove("lock-blur");
+      } else {
+        res.classList.add("lock-blur");
+        lock.innerHTML = `<div class="lock-overlay"><b>🔒 Модуль PRO</b><span class="sub">Переключите режим в «Настройки & Доступ» для теста</span><button class="primary" onclick="enableProDemo()">Открыть PRO</button></div>`;
+      }
     });
-    renderSoftLock("overlay-route_builder", "result-route_builder", "route_builder");
-    renderSoftLock("overlay-tp_risk", "result-tp_risk", "tp_risk");
-    renderSoftLock("overlay-tp_risk_2", "result-tp_risk_2", "tp_risk");
-    renderSoftLock("overlay-dca_grid", "result-dca_grid", "dca_grid");
-
-    const presetOpen = hasAccess("presets_export");
-    const presetHint = document.getElementById("presetTagHint"), presetBadge = document.getElementById("presetsAccessBadge");
-    presetHint.textContent = presetOpen ? "ОТКРЫТО" : "PRO / 49 ₽"; presetHint.className = presetOpen ? "tag-free" : "tag-pro";
-    presetBadge.textContent = presetOpen ? "ОТКРЫТО" : "49 ₽ / PRO"; presetBadge.className = presetOpen ? "tag-free" : "tag-pro";
   }
 
-  function openPayModal(targetId) {
-    activePayTarget = targetId;
-    const isPro = targetId === "pro", item = isPro ? APP_CONFIG.billing.proPlan : APP_CONFIG.billing.microModules[targetId];
-    document.getElementById("payModalTitle").textContent = isPro ? "Открыть полный PRO-доступ" : "Разблокировка модуля";
-    document.getElementById("payModalDesc").textContent = "Разовая оплата без подписок и автосписаний.";
-    document.getElementById("paySelectedTitle").textContent = item.title;
-    document.getElementById("paySelectedPrice").textContent = `${item.priceRub} ₽`;
-    document.getElementById("paySelectedPerks").textContent = item.description;
-    document.getElementById("paySwitchOption").innerHTML = !isPro ? `<button class="chip" onclick="openPayModal('pro')">Или открыть сразу все модули (PRO) за ${APP_CONFIG.billing.proPlan.priceRub} ₽ →</button>` : "";
-    document.getElementById("payModal").classList.add("open");
-  }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+  window.enableProDemo = () => {
+    accessMode = "PRO";
+    localStorage.setItem("applab_access_v2", "PRO");
+    $("accessMode").value = "PRO";
+    syncAccess();
+  };
 
-  async function startYooKassaPayment() {
-    const isPro = activePayTarget === "pro", item = isPro ? APP_CONFIG.billing.proPlan : APP_CONFIG.billing.microModules[activePayTarget];
-    alert(`Оплата ЮKassa (${item.priceRub} ₽ за «${item.title}»).\nДля проверки всех модулей сейчас введите код APPLAB-PRO ниже или нажмите «Включить полный PRO» в панели владельца внизу.`);
-  }
-
-  function activateByCode() {
-    const code = document.getElementById("activationCodeInput").value.trim().toUpperCase();
-    const mapped = APP_CONFIG.billing.demoActivationCodes[code];
-    if (!mapped) { alert("Код не найден. Для теста введите: APPLAB-PRO"); return; }
-    if (mapped === "pro") state.access.pro = true; else state.access.modules[mapped] = true;
-    saveAccessState(); closeModal("payModal"); alert("Доступ успешно активирован!");
+  function downloadPngCard() {
+    const canvas = $("pngCanvas"), ctx = canvas.getContext("2d");
+    const g = ctx.createLinearGradient(0, 0, 800, 440);
+    g.addColorStop(0, "#0b1020"); g.addColorStop(1, "#182442");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 800, 440);
+    ctx.strokeStyle = "#2de2d0"; ctx.lineWidth = 3; ctx.strokeRect(20, 20, 760, 400);
+    ctx.fillStyle = "#2de2d0"; ctx.font = "bold 22px sans-serif"; ctx.fillText("APPLAB / CRYPTO STRATEGIST", 48, 70);
+    ctx.fillStyle = "#8fa3c7"; ctx.font = "18px sans-serif"; ctx.fillText("Чистая сумма на руки:", 48, 125);
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold 52px sans-serif"; ctx.fillText($("netOut").textContent, 48, 190);
+    ctx.fillStyle = "#f1f5ff"; ctx.font = "20px sans-serif"; ctx.fillText(`Отдаём: ${$("amount").value} ${$("from").value}`, 48, 255);
+    ctx.fillStyle = "#fb7185"; ctx.fillText(`Издержки: ${$("costOut").textContent}`, 48, 295);
+    ctx.fillStyle = "#34d399"; ctx.fillText(`Эффективный курс: ${$("effRate").textContent}`, 48, 335);
+    ctx.fillStyle = "#8fa3c7"; ctx.font = "15px sans-serif"; ctx.fillText("exkluzive88.github.io/crypto-strateg · справочный расчёт (не ИИР)", 48, 395);
+    const a = document.createElement("a"); a.download = "applab-crypto-calc.png"; a.href = canvas.toDataURL("image/png"); a.click();
   }
 
-  function ownerSetPlan(mode) {
-    if (mode === "free") { state.access.pro = false; Object.keys(state.access.modules).forEach(k => state.access.modules[k] = false); }
-    else if (mode === "pro") { state.access.pro = true; }
-    else { state.access.pro = false; state.access.modules[mode] = !state.access.modules[mode]; }
-    saveAccessState();
-  }
+  /* ==========================================================================
+     ИНИЦИАЛИЗАЦИЯ
+     ========================================================================== */
+  function init() {
+    if (window.Telegram?.WebApp?.initData) { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); }
+    else if (window.vkBridge) { window.vkBridge.send("VKWebAppInit").catch(() => {}); }
 
-  function switchTab(tabName) {
-    document.querySelectorAll(".nav-tab").forEach(btn => {
-      const isAct = btn.dataset.tab === tabName;
-      btn.classList.toggle("active", isAct);
-      if (isAct) btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    try {
+      const c = JSON.parse(localStorage.getItem("applab_rates_v2"));
+      if (c?.ratesUsd) ratesUsd = { ...ratesUsd, ...c.ratesUsd };
+      if (c?.liveSpreadsPct) liveSpreadsPct = { ...liveSpreadsPct, ...c.liveSpreadsPct };
+    } catch (e) {}
+
+    ASSETS.forEach(s => { $("from").add(new Option(s, s)); $("to").add(new Option(s, s)); });
+    $("from").value = "USDT"; $("to").value = "RUB";
+
+    $("from").onchange = () => applyPairDefaults(true);
+    $("to").onchange = () => applyPairDefaults(true);
+    ["amount", "exchangeFee", "spread", "networkFee", "rate"].forEach(id => $(id).addEventListener("input", calcConvert));
+    document.querySelectorAll("[data-amount]").forEach(b => b.onclick = () => { $("amount").value = b.dataset.amount; calcConvert(); });
+
+    $("swap").onclick = () => {
+      const curRate = +$("rate").value;
+      const tmp = $("from").value; $("from").value = $("to").value; $("to").value = tmp;
+      if (curRate > 0) $("rate").value = smartNum(1 / curRate);
+      applyPairDefaults(false);
+    };
+    $("presetSpot").onclick = () => { $("exchangeFee").value = 0.1; calcConvert(); };
+    $("presetP2p").onclick = () => { $("exchangeFee").value = 0.5; $("spread").value = 0.3; calcConvert(); };
+    $("refresh").onclick = fetchRealMarketData;
+    $("btnSharePng").onclick = downloadPngCard;
+
+    $("networkTask").onchange = () => { $("networkTip").textContent = TIPS[$("networkTask").value]; };
+    $("networkTask").onchange();
+
+    const cl = ["Сеть отправителя и получателя совпадают", "Адрес проверен по первым и последним 6 символам", "Проверены Memo / Tag (TON, XRP, XLM)", "Есть нативная монета на газ и сделан тест-перевод"];
+    $("checks").innerHTML = cl.map(t => `<label class="check"><input type="checkbox" class="sc"><span>${t}</span></label>`).join("");
+    document.querySelectorAll(".sc").forEach(c => c.onchange = () => { $("checkCount").textContent = document.querySelectorAll(".sc:checked").length + " / 4"; });
+
+    $("btnLong").onclick = () => { futSide = "long"; $("btnLong").classList.add("active"); $("btnShort").classList.remove("active"); calcFutures(); };
+    $("btnShort").onclick = () => { futSide = "short"; $("btnShort").classList.add("active"); $("btnLong").classList.remove("active"); calcFutures(); };
+    ["futEntry", "futLev", "futMargin", "futFee"].forEach(id => $(id).oninput = calcFutures);
+    ["drawdown", "qty", "entry", "target", "pfee"].forEach(id => $(id).oninput = calcRisk);
+    ["dcaQty", "dcaAvg", "buy1q", "buy1p", "buy2q", "buy2p"].forEach(id => $(id).oninput = calcDca);
+    ["stakeAmt", "apr", "days", "compound"].forEach(id => $(id).oninput = calcStake);
+    ["routeAmount", "directFeePct"].forEach(id => $(id).oninput = calcRoute);
+    $("steps").onchange = buildRouteInputs;
+    ["tpQty", "tpEntry", "tp1", "tp1pct", "tp2", "tp2pct", "tp3", "tp3pct"].forEach(id => $(id).oninput = calcTrade);
+    ["riskBudget", "stopPct", "rewardPct"].forEach(id => $(id).oninput = calcPosition);
+    ["gridLow", "gridHigh", "gridN", "gridBudget"].forEach(id => $(id).oninput = calcGrid);
+
+    document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+      document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("active", x === b));
+      document.querySelectorAll("main section").forEach(s => s.classList.toggle("hidden", s.id !== b.dataset.tab));
+      b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
     });
-    document.querySelectorAll(".tab-section").forEach(sec => sec.classList.toggle("hidden", sec.id !== "tab-" + tabName));
+
+    $("accessMode").value = accessMode;
+    $("accessMode").onchange = () => { accessMode = $("accessMode").value; localStorage.setItem("applab_access_v2", accessMode); syncAccess(); };
+    $("clearCache").onclick = () => { localStorage.removeItem("applab_rates_v2"); alert("Кэш очищен."); };
+
+    applyPairDefaults(true);
+    calcFutures(); calcRisk(); calcDca(); calcStake(); buildRouteInputs(); calcTrade(); calcPosition(); calcGrid(); syncAccess();
+    fetchRealMarketData();
   }
 
-  function renderPartnersAndEcosystem() {
-    const ex = APP_CONFIG.nativePartners.exchange, wl = APP_CONFIG.nativePartners.wallet;
-    document.getElementById("nativeExchangeCta").innerHTML = `<span>💡 ${ex.text}</span><a class="btn btn-secondary" href="${ex.url}" target="_blank" rel="noopener">${ex.btnLabel}</a>`;
-    document.getElementById("nativeWalletCta").innerHTML = `<span>🛡 ${wl.text}</span><a class="btn btn-secondary" href="${wl.url}" target="_blank" rel="noopener">${wl.btnLabel}</a>`;
-    document.getElementById("ecosystemLinksContainer").innerHTML = APP_CONFIG.ecosystemLinks.map(l => `<a class="eco-link" href="${l.url}" target="_blank" rel="noopener">${l.title} ↗</a>`).join("");
-    document.getElementById("partnerLinksContainer").innerHTML = APP_CONFIG.partnerLinks.map(l => `<a class="eco-link" href="${l.url}" target="_blank" rel="noopener">${l.title} ↗</a>`).join("");
-  }
-
-  window.addEventListener("DOMContentLoaded", () => {
-    initPlatformSDK();
-    document.querySelectorAll(".nav-tab").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-    populateAssetSelects(); loadCachedRates(); loadAccessState(); loadPresets(); renderPartnersAndEcosystem();
-    recalcAll(); renderNetworkAdvice(); recalcFutures(); recalcRubProfit(); recalcDrawdown(); recalcBasicDca(); recalcStaking(); renderRouteSteps(); recalcTpRisk(); recalcTax(); recalcGrid(); renderRebalanceTable();
-    fetchLiveRates(false);
-  });
+  window.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>
